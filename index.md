@@ -1,18 +1,23 @@
 ---
-title: Home
+title: ZGW Next
 layout: home
+has_toc: false
 nav_order: 1
 ---
 
 # ZGW Next
 
-Opzet ZGW Next door Tiltshift.
-
 ZGW Next is een snel veranderende set API's naast de [ZGW 1.x API's](https://vng-realisatie.github.io/gemma-zaken/standaard/), ontworpen vanuit externe use cases. Die API's bundelen veelgebruikte calls en maken duidelijk wat een ontwikkelaar kan doen, of ze voegen een betekenis toe die in een extern domein is vastgelegd.
 
-## Waarom
+## Wat is ZGW?
 
-De [ZGW 1.x API's](https://vng-realisatie.github.io/gemma-zaken/standaard/) zijn vooral CRUD: je maakt, leest, wijzigt en verwijdert er losse gegevens mee. Wil je ze gebruiken in een andere context, zoals een andere applicatie, een ander proces of een ander informatiedomein, dan is de instap hoog:
+ZGW staat voor **zaakgericht werken**. Gemeenten en andere overheden behandelen een vraag of aanvraag, zoals een vergunningaanvraag, als een **zaak**: werk met een duidelijk begin en einde. Alles wat bij dat werk hoort, zoals de status, de documenten, de betrokkenen en het besluit, hangt aan die zaak.
+
+De [ZGW API's](https://vng-realisatie.github.io/gemma-zaken/standaard/) van VNG Realisatie zijn de standaard om die gegevens tussen applicaties uit te wisselen. Versie 1.x bestaat uit losse API's voor onder meer zaken, documenten, besluiten en zaaktypen.
+
+## Waarom ZGW Next?
+
+De ZGW 1.x API's zijn vooral CRUD: je maakt, leest, wijzigt en verwijdert er losse gegevens mee. Wil je ze gebruiken in een andere context, zoals een andere applicatie, een ander proces of een ander informatiedomein, dan is de instap hoog:
 
 - **Je moet het hele model kennen.** Zonder de hoed en de rand te weten van het conceptuele model van ZGW weet je niet wat je moet vragen.
 - **Je moet meerdere calls doen.** De gegevens die je nodig hebt, staan verspreid over verschillende API's.
@@ -53,4 +58,7 @@ Er zijn twee ingangen naar dezelfde inhoud.
 
 Waar ZGW Next op is gebaseerd, staat bij de [uitgangspunten]({% link uitgangspunten/index.md %}). Wat eraan komt, staat op de [roadmap]({% link community/roadmap.md %}). Wensen staan in de [backlog]({% link community/roadmap.md %}#backlog).
 
-Meer weten over hoe ZGW Next tot stand komt? [Lees de achtergrond]({% link achtergrond/index.md %}).
+Meer weten over hoe ZGW Next tot stand komt?
+
+- **[Opzet]({% link achtergrond/index.md %}):** wat we tot nu toe hebben gedaan en wat eruit kwam.
+- **[Werkwijze]({% link werkwijze/index.md %}):** hoe we van een use case tot een API komen.

@@ -30,17 +30,7 @@ ZGW Next is een set API's naast [ZGW 1.x](https://vng-realisatie.github.io/gemma
 
 ## Hoe
 
-Elke API begint bij een use case. Van daaruit werken we stap voor stap naar een spec:
-
-```mermaid
-flowchart TB
-  uc["Use case: wie wil wat?"] --> b["Begrippen: wat bedoelen ze?"]
-  b --> m["Model: hoe hangt het samen?"]
-  m --> s["Schema: hoe ziet het eruit als gegevens?"]
-  s --> a["API: hoe vraag je het op?"]
-```
-
-Bij elke stap helpen de [designprincipes]({% link uitgangspunten/designprincipes.md %}) om keuzes te maken.
+Elke API begint bij een use case. Van daaruit werken we stap voor stap naar een spec. Dat staat bij de [werkwijze]({% link werkwijze/index.md %}).
 
 ## Nog samen te bepalen
 

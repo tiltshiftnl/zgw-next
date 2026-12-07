@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Community
+title: Doe mee
 nav_order: 5
 has_toc: false
 # Vul deze in zodra ze er zijn; tot die tijd staat er "Binnenkort".
@@ -9,7 +9,7 @@ call_url: ""
 call_moment: "" # bijvoorbeeld: elke eerste donderdag van de maand om 15:00
 ---
 
-# Community
+# Doe mee
 
 ZGW Next ontwerpen we samen: met gemeenten, leveranciers en iedereen die met zaakgegevens werkt. We voegen één voor één API's toe, en de community helpt bepalen welke.
 

@@ -72,7 +72,7 @@ Deze use cases brachten deelnemers in. Ze zijn licht geredigeerd. Waar een vraag
 | {{ u.rol | default: "?" }} | {{ u.functie }} | {{ u.waarde | default: "?" }} |
 {% endfor %}
 
-De [volledige input]({% link achtergrond/stickies.md %}) bevat ook ideeën die nog geen use case zijn, zoals een zoek-API of een digitale handtekening.
+De [volledige input]({% link achtergrond/ontwerpsessie.md %}#stickies) bevat ook ideeën die nog geen use case zijn, zoals een zoek-API of een digitale handtekening.
 
 ## Een use case indienen
 

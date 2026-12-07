@@ -1,8 +1,8 @@
 ---
 layout: default
 title: Designprincipes
-parent: Uitgangspunten
-nav_order: 4
+parent: ZGW Next
+nav_order: 3
 ---
 
 # Designprincipes

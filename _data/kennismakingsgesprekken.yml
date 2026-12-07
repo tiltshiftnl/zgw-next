@@ -1,0 +1,15 @@
+# Met wie we spraken. Alleen functie en organisatie, geen namen.
+# Deze lijst staat op de pagina Opzet.
+# Voorbeeld:
+# - functie: Informatiearchitect
+#   organisatie: Gemeente Voorbeeld
+#   url: https://www.voorbeeld.nl/ (mag je weglaten)
+- functie: Architect
+  organisatie: VNG Realisatie
+  url: https://vng.nl/
+- functie: Lead Software Architect
+  organisatie: Maykin Media
+  url: https://maykin.nl/
+- functie: Lead Architect
+  organisatie: G4
+  url: https://vng.nl/artikelen/netwerken-van-onze-leden

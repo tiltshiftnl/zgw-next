@@ -1,18 +1,22 @@
 ---
 layout: default
-title: Achtergrond
-nav_order: 6
+title: Opzet
+parent: ZGW Next
+nav_order: 1
 has_toc: false
 ---
 
-# Achtergrond
+# Opzet
 
 Tiltshift zet het programma ZGW Next op. Dit is een verslag van wat we tot nu toe hebben gedaan.
 
 ## Wat we hebben gedaan
 
-1. **Interviews:** we hebben een groot aantal mensen gesproken.
-2. **Ontwerpsessie:** daarna hebben we een [ontwerpsessie]({% link achtergrond/ontwerpsessie.md %}) gehouden. Daarin werkten we aan een [gezamenlijk beeld]({% link uitgangspunten/gezamenlijk-beeld.md %}), [use cases]({% link uitgangspunten/use-cases.md %}), [begrippen]({% link uitgangspunten/begrippen.md %}) en [designprincipes]({% link uitgangspunten/designprincipes.md %}).
+1. **Kennismakingsgesprekken:** we hebben een groot aantal mensen gesproken, onder wie:
+{%- for i in site.data.kennismakingsgesprekken %}
+   - {{ i.functie }}, {% if i.url %}[{{ i.organisatie }}]({{ i.url }}){% else %}{{ i.organisatie }}{% endif %}
+{%- endfor %}
+2. **[Ontwerpsessie]({% link achtergrond/ontwerpsessie.md %}):** daarna hebben we een ontwerpsessie gehouden. Daarin werkten we aan een [gezamenlijk beeld]({% link uitgangspunten/gezamenlijk-beeld.md %}), [use cases]({% link uitgangspunten/use-cases.md %}), [begrippen]({% link uitgangspunten/begrippen.md %}) en [designprincipes]({% link uitgangspunten/designprincipes.md %}).
 
 ## Wat eruit kwam
 
@@ -22,16 +26,4 @@ In het begin spraken we nog van "convenience API's" en "proces-API's". Die terme
 
 Een van de klachten over de huidige situatie is dat niet duidelijk is wat eraan komt, wanneer het komt en hoe snel het verandert.
 
-## Wat we voorstellen
-
-We stellen voor om nieuwe API's samen met de community te ontwerpen. Komt er een nieuwe use case, dan kan daarvoor bijvoorbeeld een **API design sprint** worden georganiseerd: één week, gericht op één API.
-
-Ook stellen we een [vaste regelmaat en een openbare roadmap]({% link community/roadmap.md %}) voor.
-
-## Hoe we AI gebruiken
-
-Bij het maken van ZGW Next gebruiken we AI, onder meer voor teksten, schema's en API-specificaties. Mensen bepalen de inhoud. De [stickies uit de ontwerpsessie]({% link achtergrond/stickies.md %}) zijn met AI overgeschreven van een foto.
-
-De schema's en OpenAPI-documenten zijn technisch getest. Of ze ook inhoudelijk kloppen, controleren we samen met de community. Zie je een fout? [Meld die op GitHub](https://github.com/tiltshiftnl/zgw-next/issues).
-
-Wil je zelf AI gebruiken voor een bijdrage? Lees dan de [afspraken daarover](https://github.com/tiltshiftnl/zgw-next/blob/main/CONTRIBUTING.md#ai-gebruiken).
+Hoe we verder willen werken, staat bij de [werkwijze]({% link werkwijze/index.md %}).

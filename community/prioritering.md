@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Prioritering
-parent: Community
+parent: Doe mee
 nav_order: 2
 ---
 
