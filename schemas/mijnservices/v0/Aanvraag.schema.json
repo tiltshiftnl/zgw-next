@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.tiltshift.nl/zgw-next/schemas/mijnservices/v0/Aanvraag.schema.json",
+  "title": "Aanvraag",
+  "description": "Wat een burger of bedrijf van de overheid wil krijgen, los van hoe de organisatie dat behandelt.",
+  "type": "object",
+  "properties": {
+    "uuid": {
+      "description": "Identificeert de aanvraag.",
+      "type": "string",
+      "format": "uuid"
+    },
+    "uitkomst": {
+      "$ref": "Uitkomst.schema.json"
+    }
+  },
+  "required": [
+    "uuid",
+    "uitkomst"
+  ],
+  "examples": [
+    {
+      "uuid": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "uitkomst": "toegekend"
+    }
+  ]
+}

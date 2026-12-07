@@ -1,0 +1,16 @@
+{%- comment -%} Vervangt de footer van Just the Docs door die van Tiltshift. {%- endcomment -%}
+<div class="pagina-voet">
+  {% if site.last_edit_timestamp and site.last_edit_time_format and page.last_modified_date %}
+  <p>Laatst gewijzigd: {{ page.last_modified_date | date: site.last_edit_time_format }}</p>
+  {% endif %}
+  {% if site.gh_edit_link and site.gh_edit_link_text and site.gh_edit_repository and site.gh_edit_branch and site.gh_edit_view_mode %}
+  <p><a href="{{ site.gh_edit_repository }}/{{ site.gh_edit_view_mode }}/{{ site.gh_edit_branch }}/{{ page.path }}" id="edit-this-page">{{ site.gh_edit_link_text }}</a></p>
+  {% endif %}
+</div>
+<footer class="ts-footer">
+  <div class="ts-footer__merk">
+    <img src="https://www.tiltshift.nl/assets/img/logo_transparent_cropped.svg" alt="Tiltshift">
+    <span>Aan de slag.</span>
+  </div>
+  {% include footer_custom.html %}
+</footer>

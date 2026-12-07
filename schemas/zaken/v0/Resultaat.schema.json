@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.tiltshift.nl/zgw-next/schemas/zaken/v0/Resultaat.schema.json",
+  "$comment": "Afgeleid van Resultaat in de OpenAPI-specificatie van Open Zaak: https://github.com/open-zaak/open-zaak/blob/ab58088f3bf91d83a0fb953920c499e2744f4d4a/src/openzaak/components/zaken/openapi.yaml (EUPL-1.2)",
+  "title": "Resultaat",
+  "description": "Waarmee de zaak eindigt.",
+  "type": "object",
+  "properties": {
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "readOnly": true,
+      "minLength": 1,
+      "maxLength": 1000,
+      "description": "URL-referentie naar dit object. Dit is de unieke identificatie en locatie van dit object."
+    },
+    "uuid": {
+      "type": "string",
+      "format": "uuid",
+      "readOnly": true,
+      "description": "Unieke resource identifier (UUID4)"
+    },
+    "zaak": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL-referentie naar de ZAAK.",
+      "maxLength": 1000,
+      "minLength": 1
+    },
+    "resultaattype": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL-referentie naar het RESULTAATTYPE (in de Catalogi API).",
+      "maxLength": 1000,
+      "minLength": 1
+    },
+    "toelichting": {
+      "type": "string",
+      "description": "Een toelichting op wat het resultaat van de zaak inhoudt.",
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "resultaattype",
+    "url",
+    "uuid",
+    "zaak"
+  ]
+}

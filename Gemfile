@@ -3,6 +3,7 @@
 source "https://rubygems.org"
 
 gem "just-the-docs"
+gem "nokogiri", "< 1.19" # 1.19 vereist Ruby 3.2+
 gem "jekyll-sass-converter", "~> 3.1"
 
 # Jekyll plugins

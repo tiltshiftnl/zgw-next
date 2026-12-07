@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.tiltshift.nl/zgw-next/schemas/zaken/v0/Status.schema.json",
+  "$comment": "Afgeleid van ZaakInzageStatus in de OpenAPI-specificatie van Open Zaak: https://github.com/open-zaak/open-zaak/blob/ab58088f3bf91d83a0fb953920c499e2744f4d4a/src/openzaak/components/zaken/openapi.yaml (EUPL-1.2)",
+  "title": "Status",
+  "description": "Hoever de organisatie is met de zaak.",
+  "type": "object",
+  "properties": {
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "readOnly": true,
+      "minLength": 1,
+      "maxLength": 1000,
+      "description": "URL-referentie naar dit object. Dit is de unieke identificatie en locatie van dit object."
+    },
+    "uuid": {
+      "type": "string",
+      "format": "uuid",
+      "readOnly": true,
+      "description": "Unieke resource identifier (UUID4)"
+    },
+    "zaak": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL-referentie naar de ZAAK.",
+      "maxLength": 1000,
+      "minLength": 1
+    },
+    "statustype": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL-referentie naar het STATUSTYPE (in de Catalogi API).",
+      "maxLength": 1000,
+      "minLength": 1
+    },
+    "datumStatusGezet": {
+      "type": "string",
+      "format": "date-time",
+      "description": "De datum waarop de ZAAK de status heeft verkregen."
+    },
+    "statustoelichting": {
+      "type": "string",
+      "description": "Een, voor de initiator van de zaak relevante, toelichting op de status van een zaak.",
+      "maxLength": 1000
+    },
+    "indicatieLaatstGezetteStatus": {
+      "type": "boolean",
+      "description": "Het gegeven is afleidbaar uit de historie van de attribuutsoort Datum status gezet van van alle statussen bij de desbetreffende zaak.",
+      "readOnly": true
+    },
+    "gezetdoor": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "title": "Gezet door",
+      "description": "De BETROKKENE die in zijn/haar ROL in een ZAAK heeft geregistreerd dat STATUSsen in die ZAAK bereikt zijn.",
+      "maxLength": 1000,
+      "minLength": 1
+    },
+    "zaakinformatieobjecten": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri",
+        "maxLength": 1000,
+        "minLength": 1
+      },
+      "readOnly": true,
+      "description": "URL-referenties naar ZAAKINFORMATIEOBJECTen."
+    },
+    "substatussen": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SubStatus"
+      },
+      "readOnly": true,
+      "description": "De SUBSTATUSSEN die horen bij deze STATUS."
+    }
+  },
+  "required": [
+    "datumStatusGezet",
+    "indicatieLaatstGezetteStatus",
+    "statustype",
+    "substatussen",
+    "url",
+    "uuid",
+    "zaak",
+    "zaakinformatieobjecten"
+  ],
+  "$defs": {
+    "SubStatus": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "readOnly": true,
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "URL-referentie naar dit object. Dit is de unieke identificatie en locatie van dit object."
+        },
+        "uuid": {
+          "type": "string",
+          "format": "uuid",
+          "readOnly": true,
+          "description": "Unieke resource identifier (UUID4)"
+        },
+        "zaak": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL-referentie naar de ZAAK.",
+          "maxLength": 1000,
+          "minLength": 1
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri",
+          "description": "URL-referentie naar de hoofdSTATUS.",
+          "maxLength": 1000,
+          "minLength": 1
+        },
+        "omschrijving": {
+          "type": "string",
+          "description": "Een, voor de initiator van de zaak relevante, toelichting op de substatus bij een hoofdstatus van een zaak.",
+          "maxLength": 200
+        },
+        "tijdstip": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Het tijdstip waarop de STATUS de SUBSTATUS heeft verkregen."
+        },
+        "doelgroep": {
+          "description": "Indicatie van van de zichtbaarheid van een substatus.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/DoelgroepEnum"
+            },
+            {
+              "$ref": "#/$defs/BlankEnum"
+            }
+          ]
+        }
+      },
+      "required": [
+        "omschrijving",
+        "url",
+        "uuid",
+        "zaak"
+      ]
+    },
+    "DoelgroepEnum": {
+      "enum": [
+        "betrokkenen",
+        "intern"
+      ],
+      "type": "string"
+    },
+    "BlankEnum": {
+      "enum": [
+        ""
+      ]
+    }
+  }
+}

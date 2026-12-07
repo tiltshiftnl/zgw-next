@@ -1,0 +1,27 @@
+# Use cases van ZGW Next: In [domein]: als [rol] wil ik [functie], zodat ik [waarde].
+# Nieuwe use case? Voeg een blok toe; de pagina's werken zichzelf bij.
+# rol_open: true = de rol moet nog samen worden bepaald.
+- id: aanvraag-volgen
+  rol: aanvrager
+  functie: zien of mijn vergunning is toegekend, is afgewezen of nog loopt
+  waarde: weet waar ik aan toe ben
+  domein: MijnServices
+  api: /aanvraagstatus
+  pagina: domeinen/mijnservices/aanvraagstatus.md
+
+- id: zaak-inzien
+  rol: ontwikkelaar
+  functie: de relevante informatie over een zaak in één keer opvragen
+  waarde: niet zelf hoef uit te zoeken wat relevant is
+  domein: Zaken
+  api: /zaak-inzage
+  pagina: domeinen/zaken/zaak-inzage.md
+
+- id: zaken-overzien
+  rol: ontwikkelaar
+  rol_open: true
+  functie: een overzicht van zaken in één keer opvragen
+  waarde: niet zelf hoef uit te zoeken welke gegevens daarvoor nodig zijn
+  domein: Zaken
+  api: /zaakoverzicht
+  pagina: domeinen/zaken/zaakoverzicht.md

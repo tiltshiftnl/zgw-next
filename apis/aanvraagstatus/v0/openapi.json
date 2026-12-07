@@ -1,0 +1,143 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ZGW Next: aanvraagstatus",
+    "version": "0.1.0",
+    "description": "Geeft de uitkomst van een aanvraag, los van hoe de organisatie haar zaken inricht.",
+    "contact": {
+      "name": "Tiltshift",
+      "url": "https://github.com/tiltshiftnl/zgw-next",
+      "email": "info@tiltshift.nl"
+    },
+    "license": {
+      "name": "EUPL-1.2",
+      "identifier": "EUPL-1.2"
+    }
+  },
+  "externalDocs": {
+    "description": "Uitleg en conceptueel model",
+    "url": "https://www.tiltshift.nl/zgw-next/domeinen/mijnservices/aanvraagstatus.html"
+  },
+  "servers": [
+    {
+      "url": "https://api.example.com/zgw-next/v0",
+      "description": "Voorbeeld. Elke organisatie biedt de API aan op een eigen adres."
+    }
+  ],
+  "tags": [
+    {
+      "name": "MijnServices",
+      "description": "Het domein MijnServices."
+    }
+  ],
+  "paths": {
+    "/aanvraagstatus/{uuid}": {
+      "get": {
+        "operationId": "getAanvraagstatus",
+        "summary": "De uitkomst van een aanvraag opvragen",
+        "description": "Geeft de uitkomst van een aanvraag, los van hoe de organisatie haar zaken inricht.",
+        "tags": [
+          "MijnServices"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "De uuid van de aanvraag.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "De uitkomst van de aanvraag.",
+            "headers": {
+              "API-Version": {
+                "description": "De volledige versie van de API.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "0.1.0"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../../../schemas/mijnservices/v0/Aanvraagstatus.schema.json"
+                },
+                "example": {
+                  "uitkomst": "toegekend"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ongeldig verzoek",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                },
+                "example": {
+                  "status": 400,
+                  "title": "Ongeldig verzoek",
+                  "detail": "Ongeldig verzoek."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Niet gevonden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                },
+                "example": {
+                  "status": 404,
+                  "title": "Niet gevonden",
+                  "detail": "Niet gevonden."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ProblemDetails": {
+        "type": "object",
+        "description": "Foutmelding volgens RFC 9457.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string",
+            "format": "uri-reference"
+          }
+        },
+        "required": [
+          "status",
+          "title",
+          "detail"
+        ]
+      }
+    }
+  }
+}

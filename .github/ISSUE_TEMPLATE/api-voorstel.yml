@@ -1,0 +1,50 @@
+name: Use case indienen
+description: Dien een use case in voor de backlog van ZGW Next
+title: "Use case: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ZGW Next werkt van buiten naar binnen. Beschrijf wat iemand nodig heeft. Hoe de API eruitziet, ontwerpen we later samen.
+
+        Dit voorstel is openbaar. Zet er geen persoonsgegevens of vertrouwelijke informatie in.
+  - type: input
+    id: domein
+    attributes:
+      label: "In [domein]"
+      description: Een bestaand domein, zoals Zaken of MijnServices, of een nieuw domein. Weet je het niet, laat dit dan leeg.
+  - type: input
+    id: wie
+    attributes:
+      label: "Als [rol]"
+      placeholder: Bijvoorbeeld aanvrager van een vergunning
+    validations:
+      required: true
+  - type: textarea
+    id: wat
+    attributes:
+      label: "wil ik [functie]"
+      placeholder: Bijvoorbeeld weten of mijn vergunning is toegekend
+    validations:
+      required: true
+  - type: textarea
+    id: waarde
+    attributes:
+      label: "zodat ik [waarde]"
+      placeholder: Bijvoorbeeld weet waar ik aan toe ben
+    validations:
+      required: true
+  - type: textarea
+    id: nu
+    attributes:
+      label: Hoe gaat het nu, en wat is daar lastig aan?
+  - type: input
+    id: organisatie
+    attributes:
+      label: Welke organisatie wil dit gaan gebruiken?
+      description: Een concrete vraag krijgt eerder prioriteit. Weet je het nog niet, laat dit dan leeg.
+  - type: textarea
+    id: meedoen
+    attributes:
+      label: Wil je meedoen aan het ontwerp?
+      description: Bijvoorbeeld in een API design sprint van een week.

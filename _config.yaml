@@ -6,6 +6,16 @@ url: "" # the base hostname & protocol for your site
 # Build settings
 markdown: kramdown
 theme: just-the-docs
+color_scheme: tiltshift # zie _sass/color_schemes/tiltshift.scss
+
+# Link rechtsboven, met logo (zie _includes/components/aux_nav.html)
+aux_links:
+  "Tiltshift": "https://www.tiltshift.nl/"
+
+# Links onderaan het menu
+nav_external_links:
+  - title: GitHub
+    url: https://github.com/tiltshiftnl/zgw-next
 
 lang: nl
 
@@ -56,6 +66,11 @@ exclude:
   - vendor/gems/
   - vendor/ruby/
   - README.md
+  - LICENSE.md
+  - CONTRIBUTING.md
+  - CHANGELOG.md
+  - SECURITY.md
+  - publiccode.yml
 
 # Enable or disable the site search
 # Supports true (default) or false
@@ -90,7 +105,7 @@ search:
 # Footer content
 # appears at the bottom of every page's main content
 # Note: The footer_content option is deprecated and will be removed in a future major release. Please use `_includes/footer_custom.html` for more robust markup / liquid-based content.
-footer_content: "ZGW Next by Tiltshift. Distributed by an <a href=\"https://github.com/tiltshiftnl/zgw-next/tree/main/LICENSE.md\">EUPL.</a>"
+footer_content: "ZGW Next by Tiltshift. Distributed by an <a href=\"https://github.com/tiltshiftnl/zgw-next/tree/main/LICENSE.md\">EUPL</a>. View codebase on <a href=\"https://github.com/tiltshiftnl/zgw-next\">GitHub</a>."
 
 # Footer last edited timestamp
 last_edit_timestamp: true # show or hide edit time - page must have `last_modified_date` defined in the frontmatter

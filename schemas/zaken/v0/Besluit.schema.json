@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.tiltshift.nl/zgw-next/schemas/zaken/v0/Besluit.schema.json",
+  "$comment": "Afgeleid van Besluit in de OpenAPI-specificatie van Open Zaak: https://github.com/open-zaak/open-zaak/blob/ab58088f3bf91d83a0fb953920c499e2744f4d4a/src/openzaak/components/zaken/openapi.yaml (EUPL-1.2)",
+  "title": "Besluit",
+  "description": "Een formele beslissing die uit de zaak volgt.",
+  "type": "object",
+  "properties": {
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "readOnly": true,
+      "minLength": 1,
+      "maxLength": 1000,
+      "description": "URL-referentie naar dit object. Dit is de unieke identificatie en locatie van dit object."
+    },
+    "identificatie": {
+      "type": "string",
+      "description": "Identificatie van het besluit binnen de organisatie die het besluit heeft vastgesteld. Indien deze niet opgegeven is, dan wordt die gegenereerd.",
+      "maxLength": 50
+    },
+    "verantwoordelijkeOrganisatie": {
+      "type": "string",
+      "description": "Het RSIN van de niet-natuurlijk persoon zijnde de organisatie die het besluit heeft vastgesteld.",
+      "maxLength": 9,
+      "minLength": 9
+    },
+    "besluittype": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL-referentie naar het BESLUITTYPE (in de Catalogi API).",
+      "maxLength": 200,
+      "minLength": 1
+    },
+    "zaak": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL-referentie naar de ZAAK (in de Zaken API) waarvan dit besluit uitkomst is.",
+      "maxLength": 200
+    },
+    "datum": {
+      "type": "string",
+      "format": "date",
+      "description": "De beslisdatum (AWB) van het besluit."
+    },
+    "toelichting": {
+      "type": "string",
+      "description": "Toelichting bij het besluit."
+    },
+    "bestuursorgaan": {
+      "type": "string",
+      "description": "Een orgaan van een rechtspersoon krachtens publiekrecht ingesteld of een persoon of college, met enig openbaar gezag bekleed onder wiens verantwoordelijkheid het besluit vastgesteld is.",
+      "maxLength": 50
+    },
+    "ingangsdatum": {
+      "type": "string",
+      "format": "date",
+      "description": "Ingangsdatum van de werkingsperiode van het besluit."
+    },
+    "vervaldatum": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "Datum waarop de werkingsperiode van het besluit eindigt."
+    },
+    "vervalreden": {
+      "description": "De omschrijving die aangeeft op grond waarvan het besluit is of komt te vervallen.\n\nUitleg bij mogelijke waarden:\n\n* `tijdelijk` - Besluit met tijdelijke werking\n* `ingetrokken_overheid` - Besluit ingetrokken door overheid\n* `ingetrokken_belanghebbende` - Besluit ingetrokken o.v.v. belanghebbende",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/VervalredenEnum"
+        },
+        {
+          "$ref": "#/$defs/BlankEnum"
+        }
+      ]
+    },
+    "vervalredenWeergave": {
+      "type": "string",
+      "readOnly": true
+    },
+    "publicatiedatum": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "Datum waarop het besluit gepubliceerd wordt."
+    },
+    "verzenddatum": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "Datum waarop het besluit verzonden is."
+    },
+    "uiterlijkeReactiedatum": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "De datum tot wanneer verweer tegen het besluit mogelijk is."
+    }
+  },
+  "required": [
+    "besluittype",
+    "datum",
+    "ingangsdatum",
+    "url",
+    "verantwoordelijkeOrganisatie",
+    "vervalredenWeergave"
+  ],
+  "$defs": {
+    "VervalredenEnum": {
+      "enum": [
+        "tijdelijk",
+        "ingetrokken_overheid",
+        "ingetrokken_belanghebbende"
+      ],
+      "type": "string"
+    },
+    "BlankEnum": {
+      "enum": [
+        ""
+      ]
+    }
+  }
+}

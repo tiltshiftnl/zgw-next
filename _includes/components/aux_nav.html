@@ -1,0 +1,9 @@
+{%- comment -%} Rechtsboven: alleen Tiltshift, met logo. GitHub staat onderaan het menu. {%- endcomment -%}
+<nav aria-label="Tiltshift" class="aux-nav">
+  {% for link in site.aux_links %}
+  <a href="{{ link.last }}" class="site-button">
+    <span>{{ link.first }}</span>
+    <img src="https://www.tiltshift.nl/assets/img/logo_cropped.svg" alt="" width="46" height="46">
+  </a>
+  {% endfor %}
+</nav>

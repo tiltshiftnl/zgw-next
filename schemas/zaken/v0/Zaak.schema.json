@@ -1,0 +1,929 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.tiltshift.nl/zgw-next/schemas/zaken/v0/Zaak.schema.json",
+  "$comment": "Afgeleid van Zaak in de OpenAPI-specificatie van Open Zaak: https://github.com/open-zaak/open-zaak/blob/ab58088f3bf91d83a0fb953920c499e2744f4d4a/src/openzaak/components/zaken/openapi.yaml (EUPL-1.2)",
+  "title": "Zaak",
+  "description": "Het werk van de organisatie. Elke organisatie deelt dat zelf in.",
+  "type": "object",
+  "properties": {
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "readOnly": true,
+      "minLength": 1,
+      "maxLength": 1000,
+      "description": "URL-referentie naar dit object. Dit is de unieke identificatie en locatie van dit object."
+    },
+    "uuid": {
+      "type": "string",
+      "format": "uuid",
+      "readOnly": true,
+      "description": "Unieke resource identifier (UUID4)"
+    },
+    "identificatie": {
+      "type": "string",
+      "description": "De unieke identificatie van de ZAAK binnen de organisatie die verantwoordelijk is voor de behandeling van de ZAAK.",
+      "maxLength": 40
+    },
+    "bronorganisatie": {
+      "type": "string",
+      "description": "Het RSIN van de Niet-natuurlijk persoon zijnde de organisatie die de zaak heeft gecreeerd. Dit moet een geldig RSIN zijn van 9 nummers en voldoen aan https://nl.wikipedia.org/wiki/Burgerservicenummer#11-proef",
+      "maxLength": 9,
+      "minLength": 9
+    },
+    "omschrijving": {
+      "type": "string",
+      "description": "Een korte omschrijving van de zaak.",
+      "maxLength": 80
+    },
+    "toelichting": {
+      "type": "string",
+      "description": "Een toelichting op de zaak.",
+      "maxLength": 1000
+    },
+    "zaaktype": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL-referentie naar het ZAAKTYPE (in de Catalogi API).",
+      "maxLength": 1000,
+      "minLength": 1
+    },
+    "registratiedatum": {
+      "type": "string",
+      "format": "date",
+      "description": "De datum waarop de zaakbehandelende organisatie de ZAAK heeft geregistreerd. Indien deze niet opgegeven wordt, wordt de datum van vandaag gebruikt."
+    },
+    "verantwoordelijkeOrganisatie": {
+      "type": "string",
+      "description": "Het RSIN van de Niet-natuurlijk persoon zijnde de organisatie die eindverantwoordelijk is voor de behandeling van de zaak. Dit moet een geldig RSIN zijn van 9 nummers en voldoen aan https://nl.wikipedia.org/wiki/Burgerservicenummer#11-proef",
+      "maxLength": 9,
+      "minLength": 9
+    },
+    "startdatum": {
+      "type": "string",
+      "format": "date",
+      "description": "De datum waarop met de uitvoering van de zaak is gestart"
+    },
+    "einddatum": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "readOnly": true,
+      "description": "De datum waarop de uitvoering van de zaak afgerond is."
+    },
+    "einddatumGepland": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "De datum waarop volgens de planning verwacht wordt dat de zaak afgerond wordt."
+    },
+    "uiterlijkeEinddatumAfdoening": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "De laatste datum waarop volgens wet- en regelgeving de zaak afgerond dient te zijn."
+    },
+    "publicatiedatum": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "Datum waarop (het starten van) de zaak gepubliceerd is of wordt."
+    },
+    "laatstGemuteerd": {
+      "type": "string",
+      "format": "date-time",
+      "readOnly": true,
+      "title": "Laatst gewijzigd op",
+      "description": "**EXPERIMENTEEL** Tijdstip waarop de ZAAK voor het laatst wijzingen heeft gehad die relevant kunnen zijn voor de initiator van de ZAAK."
+    },
+    "laatstGeopend": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "title": "Laatst geopend op",
+      "description": "**EXPERIMENTEEL** Tijdstip waarop de ZAAK voor het laatst geopend is door de eigenaar van de ZAAK."
+    },
+    "communicatiekanaal": {
+      "type": "string",
+      "format": "uri",
+      "description": "Het medium waarlangs de aanleiding om een zaak te starten is ontvangen. URL naar een communicatiekanaal in de VNG-Referentielijst van communicatiekanalen.",
+      "maxLength": 1000
+    },
+    "communicatiekanaalNaam": {
+      "type": "string",
+      "description": "**EXPERIMENTEEL** De naam van het medium waarlangs de aanleiding om een zaak te starten is ontvangen.",
+      "maxLength": 250
+    },
+    "productenOfDiensten": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri",
+        "title": "URL naar product/dienst",
+        "maxLength": 1000
+      },
+      "description": "De producten en/of diensten die door de zaak worden voortgebracht. Dit zijn URLs naar de resources zoals die door de producten- en dienstencatalogus-API wordt ontsloten. De producten/diensten moeten bij het zaaktype vermeld zijn."
+    },
+    "vertrouwelijkheidaanduiding": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/VertrouwelijkheidaanduidingEnum"
+        }
+      ],
+      "title": "Vertrouwlijkheidaanduiding",
+      "description": "Aanduiding van de mate waarin het zaakdossier van de ZAAK voor de openbaarheid bestemd is. Optioneel - indien geen waarde gekozen wordt, dan wordt de waarde van het ZAAKTYPE overgenomen. Dit betekent dat de API _altijd_ een waarde teruggeeft."
+    },
+    "betalingsindicatie": {
+      "description": "Indicatie of de, met behandeling van de zaak gemoeide, kosten betaald zijn door de desbetreffende betrokkene.\n\nUitleg bij mogelijke waarden:\n\n* `nvt` - Er is geen sprake van te betalen, met de zaak gemoeide, kosten.\n* `gefactureerd` - **EXPERIMENTEEL** Opdracht tot facturatie verzonden\n* `gecrediteerd` - **EXPERIMENTEEL** Opdracht tot creditering verzonden\n* `betaald` - **EXPERIMENTEEL** Betaling vastgesteld (bijvoorbeeld via online kassa bij directe aanvraag)\n* `nog_niet` - **DEPRECATED** De met de zaak gemoeide kosten zijn (nog) niet betaald.\n* `gedeeltelijk` - **DEPRECATED** De met de zaak gemoeide kosten zijn gedeeltelijk betaald.\n* `geheel` - **DEPRECATED** De met de zaak gemoeide kosten zijn geheel betaald.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/BetalingsindicatieEnum"
+        },
+        {
+          "$ref": "#/$defs/BlankEnum"
+        }
+      ]
+    },
+    "betalingsindicatieWeergave": {
+      "type": "string",
+      "description": "Uitleg bij `betalingsindicatie`.",
+      "readOnly": true
+    },
+    "laatsteBetaaldatum": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "De datum waarop de meest recente betaling is verwerkt van kosten die gemoeid zijn met behandeling van de zaak."
+    },
+    "zaakgeometrie": {
+      "description": "Punt, lijn of (multi-)vlak geometrie-informatie, in GeoJSON. (long, lat volgorde)",
+      "anyOf": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/GeoJSONGeometry"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "verlenging": {
+      "description": "Gegevens omtrent het verlengen van de doorlooptijd van de behandeling van de ZAAK",
+      "anyOf": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Verlenging"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "opschorting": {
+      "description": "Gegevens omtrent het tijdelijk opschorten van de behandeling van de ZAAK",
+      "anyOf": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Opschorting"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "selectielijstklasse": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL-referentie naar de categorie in de gehanteerde 'Selectielijst Archiefbescheiden' die, gezien het zaaktype en het resultaattype van de zaak, bepalend is voor het archiefregime van de zaak.",
+      "maxLength": 1000
+    },
+    "hoofdzaak": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "title": "Is deelzaak van",
+      "description": "URL-referentie naar de ZAAK, waarom verzocht is door de initiator daarvan, die behandeld wordt in twee of meer separate ZAAKen waarvan de onderhavige ZAAK er één is.",
+      "maxLength": 1000,
+      "minLength": 1
+    },
+    "deelzaken": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "readOnly": true,
+      "description": "URL-referenties naar deel ZAAKen."
+    },
+    "relevanteAndereZaken": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/RelevanteZaak"
+      },
+      "description": "Een lijst van relevante andere zaken. **LET OP**: Dit attribuut zal verwijderd worden in versie 2.0, maak in plaats van dit attribuut gebruik van `gerelateerdeZaken`.",
+      "deprecated": true
+    },
+    "gerelateerdeZaken": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/GerelateerdeZaak"
+      },
+      "description": "**EXPERIMENTEEL** Lijst van zaken die gerelateerd zijn aan deze zaak. Deze relatie is automatisch wederkerig als beide zaken afkomsting zijn uit hetzelfde zaaksysteem."
+    },
+    "eigenschappen": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "readOnly": true,
+      "description": "URL-referenties naar ZAAK-EIGENSCHAPPen."
+    },
+    "rollen": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "readOnly": true,
+      "description": "URL-referenties naar ROLLen."
+    },
+    "status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "readOnly": true,
+      "description": "Indien geen status bekend is, dan is de waarde 'null'"
+    },
+    "zaakinformatieobjecten": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "readOnly": true,
+      "description": "URL-referenties naar ZAAKINFORMATIEOBJECTen."
+    },
+    "zaakobjecten": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "readOnly": true,
+      "description": "URL-referenties naar ZAAKOBJECTen."
+    },
+    "kenmerken": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ZaakKenmerk"
+      },
+      "description": "Lijst van kenmerken. Merk op dat refereren naar gerelateerde objecten beter kan via `ZaakObject`."
+    },
+    "archiefnominatie": {
+      "description": "Aanduiding of het zaakdossier blijvend bewaard of na een bepaalde termijn vernietigd moet worden.\n\nUitleg bij mogelijke waarden:\n\n* `blijvend_bewaren` - Het zaakdossier moet bewaard blijven en op de Archiefactiedatum overgedragen worden naar een archiefbewaarplaats.\n* `vernietigen` - Het zaakdossier moet op of na de Archiefactiedatum vernietigd worden.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ArchiefnominatieEnum"
+        },
+        {
+          "$ref": "#/$defs/BlankEnum"
+        },
+        {
+          "$ref": "#/$defs/NullEnum"
+        }
+      ]
+    },
+    "archiefstatus": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/ArchiefstatusEnum"
+        }
+      ],
+      "description": "Aanduiding of het zaakdossier blijvend bewaard of na een bepaalde termijn vernietigd moet worden.\n\nUitleg bij mogelijke waarden:\n\n* `nog_te_archiveren` - De zaak cq. het zaakdossier is nog niet als geheel gearchiveerd.\n* `gearchiveerd` - De zaak cq. het zaakdossier is als geheel niet-wijzigbaar bewaarbaar gemaakt.\n* `gearchiveerd_procestermijn_onbekend` - De zaak cq. het zaakdossier is als geheel niet-wijzigbaar bewaarbaar gemaakt maar de vernietigingsdatum kan nog niet bepaald worden.\n* `overgedragen` - De zaak cq. het zaakdossier is overgebracht naar een archiefbewaarplaats."
+    },
+    "archiefactiedatum": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "De datum waarop het gearchiveerde zaakdossier vernietigd moet worden dan wel overgebracht moet worden naar een archiefbewaarplaats. Wordt automatisch berekend bij het aanmaken of wijzigen van een RESULTAAT aan deze ZAAK indien nog leeg."
+    },
+    "resultaat": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "readOnly": true,
+      "description": "URL-referentie naar het RESULTAAT. Indien geen resultaat bekend is, dan is de waarde 'null'"
+    },
+    "opdrachtgevendeOrganisatie": {
+      "type": "string",
+      "description": "De krachtens publiekrecht ingestelde rechtspersoon dan wel ander niet-natuurlijk persoon waarbinnen het (bestuurs)orgaan zetelt dat opdracht heeft gegeven om taken uit te voeren waaraan de zaak invulling geeft.",
+      "maxLength": 9,
+      "minLength": 9
+    },
+    "processobjectaard": {
+      "type": "string",
+      "title": "Procesobjectaard",
+      "description": "Omschrijving van het object, subject of gebeurtenis waarop, vanuit archiveringsoptiek, de zaak betrekking heeft.",
+      "maxLength": 200
+    },
+    "startdatumBewaartermijn": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "De datum die de start markeert van de termijn waarop het zaakdossier vernietigd moet worden."
+    },
+    "processobject": {
+      "description": "Specificatie van de attribuutsoort van het object, subject of gebeurtenis  waarop, vanuit archiveringsoptiek, de zaak betrekking heeft en dat bepalend is voor de start van de archiefactietermijn.",
+      "anyOf": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Processobject"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "betalingsindicatieWeergave",
+    "bronorganisatie",
+    "deelzaken",
+    "eigenschappen",
+    "einddatum",
+    "laatstGemuteerd",
+    "resultaat",
+    "rollen",
+    "startdatum",
+    "status",
+    "url",
+    "uuid",
+    "verantwoordelijkeOrganisatie",
+    "zaakinformatieobjecten",
+    "zaakobjecten",
+    "zaaktype"
+  ],
+  "$defs": {
+    "VertrouwelijkheidaanduidingEnum": {
+      "enum": [
+        "openbaar",
+        "beperkt_openbaar",
+        "intern",
+        "zaakvertrouwelijk",
+        "vertrouwelijk",
+        "confidentieel",
+        "geheim",
+        "zeer_geheim"
+      ],
+      "type": "string"
+    },
+    "BetalingsindicatieEnum": {
+      "enum": [
+        "nvt",
+        "gefactureerd",
+        "gecrediteerd",
+        "betaald",
+        "nog_niet",
+        "gedeeltelijk",
+        "geheel"
+      ],
+      "type": "string"
+    },
+    "BlankEnum": {
+      "enum": [
+        ""
+      ]
+    },
+    "GeoJSONGeometry": {
+      "title": "GeoJSONGeometry",
+      "type": "object",
+      "oneOf": [
+        {
+          "properties": {
+            "type": {
+              "const": "Point"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "allOf": [
+            {
+              "$ref": "#/$defs/Point"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "MultiPoint"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "allOf": [
+            {
+              "$ref": "#/$defs/MultiPoint"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "LineString"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "allOf": [
+            {
+              "$ref": "#/$defs/LineString"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "MultiLineString"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "allOf": [
+            {
+              "$ref": "#/$defs/MultiLineString"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "Polygon"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "allOf": [
+            {
+              "$ref": "#/$defs/Polygon"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "MultiPolygon"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "allOf": [
+            {
+              "$ref": "#/$defs/MultiPolygon"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "GeometryCollection"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "allOf": [
+            {
+              "$ref": "#/$defs/GeometryCollection"
+            }
+          ]
+        }
+      ]
+    },
+    "Verlenging": {
+      "type": "object",
+      "properties": {
+        "reden": {
+          "type": "string",
+          "description": "Omschrijving van de reden voor het verlengen van de behandeling van de zaak.",
+          "maxLength": 200
+        },
+        "duur": {
+          "type": "string",
+          "format": "duration",
+          "description": "Het aantal werkbare dagen waarmee de doorlooptijd van de behandeling van de ZAAK is verlengd (of verkort) ten opzichte van de eerder gecommuniceerde doorlooptijd."
+        }
+      },
+      "required": [
+        "duur",
+        "reden"
+      ]
+    },
+    "Opschorting": {
+      "type": "object",
+      "properties": {
+        "indicatie": {
+          "type": "boolean",
+          "description": "Aanduiding of de behandeling van de ZAAK tijdelijk is opgeschort."
+        },
+        "eerdereOpschorting": {
+          "type": "boolean",
+          "readOnly": true,
+          "description": "**EXPERIMENTEEL** Aanduiding of de behandeling van de ZAAK in het verleden is opgeschort."
+        },
+        "reden": {
+          "type": "string",
+          "description": "Omschrijving van de reden voor het opschorten van de behandeling van de zaak.",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "eerdereOpschorting",
+        "indicatie",
+        "reden"
+      ]
+    },
+    "RelevanteZaak": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "URL-referentie naar de ZAAK. (Het ZAAKTYPE van deze ZAAK hoeft niet te zijn toegevoegd aan de gerelateerdeZaaktypen van het andere ZAAKTYPE.)",
+          "format": "uri",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "aardRelatie": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/RelevanteZaakAardRelatieEnum"
+            }
+          ],
+          "description": "Benamingen van de aard van de relaties van andere zaken tot (onderhanden) zaken.\n\nUitleg bij mogelijke waarden:\n\n* `vervolg` - De andere zaak gaf aanleiding tot het starten van de onderhanden zaak.\n* `onderwerp` - De andere zaak is relevant voor cq. is onderwerp van de onderhanden zaak.\n* `bijdrage` - Aan het bereiken van de uitkomst van de andere zaak levert de onderhanden zaak een bijdrage.\n* `overig` - **EXPERIMENTEEL** Overig"
+        },
+        "overigeRelatie": {
+          "type": "string",
+          "description": "**EXPERIMENTEEL** Naam van de overige relatie. Verplicht bij relatie aard `overig`.",
+          "maxLength": 100
+        },
+        "toelichting": {
+          "type": "string",
+          "description": "**EXPERIMENTEEL** Een toelichting op de aard van de relatie tussen beide ZAKEN. (vooral bedoeld in combinatie met relatie aard `overig`)",
+          "maxLength": 255
+        }
+      },
+      "required": [
+        "aardRelatie",
+        "url"
+      ]
+    },
+    "GerelateerdeZaak": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "URL-referentie naar de ZAAK. (Het ZAAKTYPE van deze ZAAK hoeft niet te zijn toegevoegd aan de gerelateerdeZaaktypen van het andere ZAAKTYPE.)",
+          "format": "uri",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "url"
+      ]
+    },
+    "ZaakKenmerk": {
+      "type": "object",
+      "properties": {
+        "kenmerk": {
+          "type": "string",
+          "description": "Identificeert uniek de zaak in een andere administratie.",
+          "maxLength": 40
+        },
+        "bron": {
+          "type": "string",
+          "description": "De aanduiding van de administratie waar het kenmerk op slaat.",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "bron",
+        "kenmerk"
+      ]
+    },
+    "ArchiefnominatieEnum": {
+      "enum": [
+        "blijvend_bewaren",
+        "vernietigen"
+      ],
+      "type": "string"
+    },
+    "NullEnum": {
+      "enum": [
+        null
+      ]
+    },
+    "ArchiefstatusEnum": {
+      "enum": [
+        "nog_te_archiveren",
+        "gearchiveerd",
+        "gearchiveerd_procestermijn_onbekend",
+        "overgedragen"
+      ],
+      "type": "string"
+    },
+    "Processobject": {
+      "type": "object",
+      "properties": {
+        "datumkenmerk": {
+          "type": "string",
+          "description": "De naam van de attribuutsoort van het procesobject dat bepalend is voor het einde van de procestermijn.",
+          "maxLength": 250
+        },
+        "identificatie": {
+          "type": "string",
+          "description": "De unieke aanduiding van het procesobject.",
+          "maxLength": 250
+        },
+        "objecttype": {
+          "type": "string",
+          "description": "Het soort object dat het procesobject representeert.",
+          "maxLength": 250
+        },
+        "registratie": {
+          "type": "string",
+          "description": "De naam van de registratie waarvan het procesobject deel uit maakt.",
+          "maxLength": 250
+        }
+      },
+      "required": [
+        "datumkenmerk",
+        "identificatie",
+        "objecttype",
+        "registratie"
+      ]
+    },
+    "Point": {
+      "type": "object",
+      "description": "GeoJSON point geometry",
+      "allOf": [
+        {
+          "$ref": "#/$defs/Geometry"
+        },
+        {
+          "type": "object",
+          "required": [
+            "coordinates"
+          ],
+          "properties": {
+            "coordinates": {
+              "$ref": "#/$defs/Point2D"
+            }
+          }
+        }
+      ]
+    },
+    "MultiPoint": {
+      "type": "object",
+      "description": "GeoJSON multi-point geometry",
+      "allOf": [
+        {
+          "$ref": "#/$defs/Geometry"
+        },
+        {
+          "type": "object",
+          "required": [
+            "coordinates"
+          ],
+          "properties": {
+            "coordinates": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Point2D"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "LineString": {
+      "type": "object",
+      "description": "GeoJSON line-string geometry",
+      "allOf": [
+        {
+          "$ref": "#/$defs/Geometry"
+        },
+        {
+          "type": "object",
+          "required": [
+            "coordinates"
+          ],
+          "properties": {
+            "coordinates": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Point2D"
+              },
+              "minItems": 2
+            }
+          }
+        }
+      ]
+    },
+    "MultiLineString": {
+      "type": "object",
+      "description": "GeoJSON multi-line-string geometry",
+      "allOf": [
+        {
+          "$ref": "#/$defs/Geometry"
+        },
+        {
+          "type": "object",
+          "required": [
+            "coordinates"
+          ],
+          "properties": {
+            "coordinates": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Point2D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Polygon": {
+      "type": "object",
+      "description": "GeoJSON polygon geometry",
+      "allOf": [
+        {
+          "$ref": "#/$defs/Geometry"
+        },
+        {
+          "type": "object",
+          "required": [
+            "coordinates"
+          ],
+          "properties": {
+            "coordinates": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Point2D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "MultiPolygon": {
+      "type": "object",
+      "description": "GeoJSON multi-polygon geometry",
+      "allOf": [
+        {
+          "$ref": "#/$defs/Geometry"
+        },
+        {
+          "type": "object",
+          "required": [
+            "coordinates"
+          ],
+          "properties": {
+            "coordinates": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/Point2D"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "GeometryCollection": {
+      "type": "object",
+      "description": "GeoJSON geometry collection",
+      "allOf": [
+        {
+          "$ref": "#/$defs/Geometry"
+        },
+        {
+          "type": "object",
+          "required": [
+            "geometries"
+          ],
+          "properties": {
+            "geometries": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Geometry"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "RelevanteZaakAardRelatieEnum": {
+      "enum": [
+        "vervolg",
+        "onderwerp",
+        "bijdrage",
+        "overig"
+      ],
+      "type": "string"
+    },
+    "Geometry": {
+      "type": "object",
+      "title": "Geometry",
+      "description": "GeoJSON geometry",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/GeometryTypeEnum"
+            }
+          ],
+          "description": "The geometry type"
+        }
+      }
+    },
+    "Point2D": {
+      "type": "array",
+      "title": "Point2D",
+      "description": "A 2D point",
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2
+    },
+    "GeometryTypeEnum": {
+      "type": "string",
+      "enum": [
+        "Point",
+        "MultiPoint",
+        "LineString",
+        "MultiLineString",
+        "Polygon",
+        "MultiPolygon",
+        "Feature",
+        "FeatureCollection",
+        "GeometryCollection"
+      ]
+    }
+  }
+}

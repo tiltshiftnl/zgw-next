@@ -1,0 +1,429 @@
+// Tiltshift-vormgeving bovenop Just the Docs. Kleuren: color_schemes/tiltshift.scss
+
+body {
+  overflow-x: clip;
+}
+
+// Koppen en tekst
+.main-content {
+  font-size: 1.2rem;
+  line-height: 1.5;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: $ts-kop;
+    font-weight: bold;
+    color: $ts-zwart;
+    letter-spacing: 0;
+    text-transform: none;
+    text-wrap: balance;
+  }
+
+  h1 {
+    margin-bottom: 0.5em;
+    font-size: clamp(2.4rem, 8vw, 4.4rem) !important;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+  }
+
+  h2 {
+    margin-top: 2em;
+    font-size: 1.75rem !important;
+    line-height: 1.2;
+  }
+
+  h3 {
+    margin-top: 1.6em;
+    font-size: 1.3rem !important;
+  }
+
+  h4 {
+    font-size: 1.1rem !important;
+  }
+
+  a:not(.btn) {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: currentcolor;
+    text-underline-offset: 0.15em;
+
+    &:hover {
+      color: $ts-rood;
+    }
+  }
+
+  ul > li::before,
+  ol > li::before {
+    color: $ts-zwart !important;
+  }
+
+  blockquote {
+    margin: 0 0 2rem;
+    padding: 0.6rem 1.3rem;
+    border-left: 4px solid $ts-rood;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: $ts-rood;
+
+    > p {
+      margin: 0;
+    }
+
+    small {
+      font-style: normal;
+    }
+  }
+
+  th {
+    font-family: $ts-kop;
+    border-bottom: 2px solid $ts-zwart;
+  }
+}
+
+// Codeblokken: wit op zwart
+div.highlighter-rouge,
+div.listingblock > .content,
+figure.highlight {
+  background-color: $ts-zwart;
+
+  pre.highlight,
+  .highlight,
+  code {
+    background-color: $ts-zwart;
+    color: #fff;
+  }
+}
+
+code {
+  border: 0;
+}
+
+.btn {
+  font-family: $ts-kop;
+  color: #fff;
+  background: $ts-zwart !important;
+  box-shadow: none !important;
+
+  &:hover {
+    color: #fff;
+    background: $ts-rood !important;
+  }
+}
+
+// Kruimelpad als rood label boven de titel
+.breadcrumb-nav {
+  margin-top: 0;
+}
+
+.breadcrumb-nav-list-item {
+  font-family: $ts-kop;
+  font-size: 0.9rem !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $ts-rood;
+
+  &::after {
+    color: $ts-rood;
+  }
+
+  a {
+    color: $ts-rood;
+  }
+}
+
+// Zijbalk en navigatie
+.aux-nav .site-button {
+  gap: 0.8rem;
+  font-family: $ts-kop;
+
+  img {
+    width: 46px;
+    height: auto;
+  }
+}
+
+.site-title {
+  font-family: $ts-kop;
+  font-size: 1.2rem !important;
+
+  &:hover,
+  &:hover + .site-button {
+    background-image: none;
+  }
+}
+
+.nav-list .nav-list-item {
+  font-size: 1rem !important;
+
+  .nav-list-link {
+    font-family: $ts-kop;
+
+    &:hover,
+    &.active {
+      color: $ts-rood;
+      background-image: none;
+    }
+  }
+
+  > .nav-list .nav-list-link {
+    font-family: $body-font-family;
+  }
+
+  .nav-list-expander:hover {
+    color: $ts-rood;
+    background-image: none;
+  }
+}
+
+.side-bar .site-footer {
+  font-size: 0.8rem !important;
+}
+
+@include mq(md) {
+  .side-bar {
+    z-index: 2;
+    border-right: 0;
+
+    // zwarte balk over de volle breedte
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: $header-height;
+      background: $ts-zwart;
+    }
+  }
+
+  .site-header {
+    position: relative;
+    border-bottom: 0;
+  }
+
+  .site-title {
+    color: #fff;
+  }
+
+  .site-nav {
+    padding-top: 3.5rem;
+  }
+
+  .side-bar + .main .main-header,
+  .main-header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    border-bottom: 0;
+    background: $ts-zwart;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 100%;
+      width: 100vw;
+      height: 100%;
+      background: $ts-zwart;
+    }
+  }
+
+  .search-input {
+    color: #fff;
+    background: $ts-zwart;
+
+    &::placeholder {
+      color: #cfcbd3;
+    }
+
+    &:focus + .search-label .search-icon {
+      color: #fff;
+    }
+  }
+
+  .aux-nav .site-button {
+    padding-top: 0;
+    padding-bottom: 0;
+    font-size: 0.95rem;
+    color: #fff;
+    white-space: nowrap;
+
+    &:hover {
+      text-decoration: underline;
+      background-image: none;
+    }
+  }
+
+  // ankers niet onder de vaste balk laten vallen
+  html {
+    scroll-padding-top: calc(#{$header-height} + 1rem);
+  }
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+
+  @include mq(md) {
+    min-height: 100vh;
+  }
+}
+
+.main-content-wrap {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-bottom: 0;
+
+  @include mq(md) {
+    padding-top: 3.5rem;
+  }
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.pagina-voet {
+  margin-top: 4rem;
+  font-size: 0.9rem;
+}
+
+// Schuine rood-blauwe footer
+.ts-footer {
+  --breed: 100vw;
+  --schuin: 12vw;
+
+  position: relative;
+  isolation: isolate;
+  margin-top: auto;
+  padding: calc(var(--schuin) + 2rem) 0 2.5rem;
+  color: #fff;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -$gutter-spacing;
+    z-index: -1;
+    width: var(--breed);
+  }
+
+  &::before {
+    background: $ts-rood;
+    clip-path: polygon(0 0, 100% var(--schuin), 100% 100%, 0 100%);
+  }
+
+  &::after {
+    background: $ts-blauw;
+    mix-blend-mode: multiply;
+    clip-path: polygon(0 calc(var(--schuin) * 0.25), 100% calc(var(--schuin) * 0.75), 100% 100%, 0 100%);
+  }
+
+  &__merk {
+    display: inline-block;
+    margin-bottom: 1.2rem;
+    font-family: $ts-kop;
+    font-size: 16px;
+    line-height: 1;
+
+    img {
+      display: block;
+      width: 110px;
+      margin-bottom: 9px;
+    }
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.9rem !important;
+  }
+
+  .main-content & a:hover {
+    color: #fff;
+    text-decoration-thickness: 2px;
+  }
+}
+
+// Menu staat al open voordat het script in _includes/js/custom.js draait
+html:not(.menu-klaar) .site-nav .nav-list-item > .nav-list {
+  display: block;
+}
+
+// Blok met manieren om mee te doen (community)
+.main-content .doe-mee {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  margin: 2rem 0;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+    background: $ts-grijs;
+    border-top: 4px solid $ts-rood;
+  }
+
+  p {
+    margin: 0 0 0.75rem;
+  }
+
+  .doe-mee-label {
+    font-family: $ts-kop;
+    font-size: 1.1em;
+  }
+
+  .doe-mee-tekst {
+    flex-grow: 1;
+  }
+
+  .doe-mee-straks {
+    margin: 0;
+    font-weight: bold;
+  }
+}
+
+// Ontwerpsessie: foto en losse stickies
+.main-content .sessiefoto {
+  width: 300px;
+  height: auto;
+}
+
+.main-content .stickies {
+  display: grid;
+  gap: 2rem 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
+  padding: 0;
+  margin: 2rem 0;
+  list-style: none;
+
+  > li {
+    margin: 0;
+
+    &::before {
+      content: none;
+    }
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 14rem;
+    object-fit: contain;
+    background: $ts-grijs;
+  }
+
+  p {
+    margin: 0.75rem 0 0;
+    font-size: 1rem;
+  }
+}

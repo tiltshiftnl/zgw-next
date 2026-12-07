@@ -1,0 +1,1046 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.tiltshift.nl/zgw-next/schemas/zaken/v0/Rol.schema.json",
+  "$comment": "Afgeleid van Rol in de OpenAPI-specificatie van Open Zaak: https://github.com/open-zaak/open-zaak/blob/ab58088f3bf91d83a0fb953920c499e2744f4d4a/src/openzaak/components/zaken/openapi.yaml (EUPL-1.2)",
+  "title": "Rol",
+  "description": "Wie bij de zaak betrokken is, en hoe.",
+  "oneOf": [
+    {
+      "properties": {
+        "betrokkeneType": {
+          "const": "natuurlijk_persoon"
+        }
+      },
+      "required": [
+        "betrokkeneType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/natuurlijk_persoon_RolSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "betrokkeneType": {
+          "const": "niet_natuurlijk_persoon"
+        }
+      },
+      "required": [
+        "betrokkeneType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/niet_natuurlijk_persoon_RolSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "betrokkeneType": {
+          "const": "vestiging"
+        }
+      },
+      "required": [
+        "betrokkeneType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/vestiging_RolSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "betrokkeneType": {
+          "const": "organisatorische_eenheid"
+        }
+      },
+      "required": [
+        "betrokkeneType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/organisatorische_eenheid_RolSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "betrokkeneType": {
+          "const": "medewerker"
+        }
+      },
+      "required": [
+        "betrokkeneType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/medewerker_RolSerializer"
+        }
+      ]
+    }
+  ],
+  "$defs": {
+    "natuurlijk_persoon_RolSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_RolSerializer"
+        },
+        {
+          "$ref": "#/$defs/RolNatuurlijkPersoon"
+        }
+      ]
+    },
+    "niet_natuurlijk_persoon_RolSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_RolSerializer"
+        },
+        {
+          "$ref": "#/$defs/RolNietNatuurlijkPersoon"
+        }
+      ]
+    },
+    "vestiging_RolSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_RolSerializer"
+        },
+        {
+          "$ref": "#/$defs/RolVestiging"
+        }
+      ]
+    },
+    "organisatorische_eenheid_RolSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_RolSerializer"
+        },
+        {
+          "$ref": "#/$defs/RolOrganisatorischeEenheid"
+        }
+      ]
+    },
+    "medewerker_RolSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_RolSerializer"
+        },
+        {
+          "$ref": "#/$defs/RolMedewerker"
+        }
+      ]
+    },
+    "Base_RolSerializer": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "readOnly": true,
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "URL-referentie naar dit object. Dit is de unieke identificatie en locatie van dit object."
+        },
+        "uuid": {
+          "type": "string",
+          "format": "uuid",
+          "readOnly": true,
+          "description": "Unieke resource identifier (UUID4)"
+        },
+        "zaak": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL-referentie naar de ZAAK.",
+          "maxLength": 1000,
+          "minLength": 1
+        },
+        "betrokkene": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL-referentie naar een betrokkene gerelateerd aan de ZAAK.",
+          "maxLength": 1000
+        },
+        "betrokkeneType": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/BetrokkeneTypeEnum"
+            }
+          ],
+          "description": "Betrokkene type `vestiging` is **DEPRECATED**.\n\nUitleg bij mogelijke waarden:\n\n* `natuurlijk_persoon` - Natuurlijk persoon\n* `niet_natuurlijk_persoon` - Niet-natuurlijk persoon\n* `vestiging` - Vestiging\n* `organisatorische_eenheid` - Organisatorische eenheid\n* `medewerker` - Medewerker"
+        },
+        "afwijkendeNaamBetrokkene": {
+          "type": "string",
+          "description": "De naam van de betrokkene waaronder deze in relatie tot de zaak aangesproken wil worden.",
+          "maxLength": 625
+        },
+        "roltype": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL-referentie naar een roltype binnen het ZAAKTYPE van de ZAAK.",
+          "maxLength": 1000,
+          "minLength": 1
+        },
+        "omschrijving": {
+          "type": "string",
+          "readOnly": true,
+          "description": "Omschrijving van de aard van de ROL, afgeleid uit het ROLTYPE."
+        },
+        "omschrijvingGeneriek": {
+          "type": "string",
+          "readOnly": true,
+          "description": "Algemeen gehanteerde benaming van de aard van de ROL, afgeleid uit het ROLTYPE.\n\nUitleg bij mogelijke waarden:\n\n* `adviseur` - (Adviseur) Kennis in dienst stellen van de behandeling van (een deel van) een zaak.\n* `behandelaar` - (Behandelaar) De vakinhoudelijke behandeling doen van (een deel van) een zaak.\n* `belanghebbende` - (Belanghebbende) Vanuit eigen en objectief belang rechtstreeks betrokken zijn bij de behandeling en/of de uitkomst van een zaak.\n* `beslisser` - (Beslisser) Nemen van besluiten die voor de uitkomst van een zaak noodzakelijk zijn.\n* `initiator` - (Initiator) Aanleiding geven tot de start van een zaak ..\n* `klantcontacter` - (Klantcontacter) Het eerste aanspreekpunt zijn voor vragen van burgers en bedrijven ..\n* `zaakcoordinator` - (Zaakcoördinator) Er voor zorg dragen dat de behandeling van de zaak in samenhang uitgevoerd wordt conform de daarover gemaakte afspraken.\n* `mede_initiator` - (Mede-initiator) "
+        },
+        "roltoelichting": {
+          "type": "string",
+          "description": "**EXPERIMENTEEL** Toelichting bij de rol (dit veld wijkt af van de standaard, omdat het veld niet verplicht is).",
+          "maxLength": 1000
+        },
+        "registratiedatum": {
+          "type": "string",
+          "format": "date-time",
+          "readOnly": true,
+          "description": "De datum waarop dit object is geregistreerd."
+        },
+        "indicatieMachtiging": {
+          "description": "Indicatie machtiging\n\nUitleg bij mogelijke waarden:\n\n* `gemachtigde` - De betrokkene in de rol bij de zaak is door een andere betrokkene bij dezelfde zaak gemachtigd om namens hem of haar te handelen\n* `machtiginggever` - De betrokkene in de rol bij de zaak heeft een andere betrokkene bij dezelfde zaak gemachtigd om namens hem of haar te handelen",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/IndicatieMachtigingEnum"
+            },
+            {
+              "$ref": "#/$defs/BlankEnum"
+            }
+          ]
+        },
+        "contactpersoonRol": {
+          "description": "De gegevens van de persoon die anderen desgevraagd in contact brengt met medewerkers van de BETROKKENE, een NIET-NATUURLIJK PERSOON of VESTIGING zijnde, of met BETROKKENE zelf, een NATUURLIJK PERSOON zijnde , vanuit het belang van BETROKKENE in haar ROL bij een ZAAK.",
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/ContactPersoonRol"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "statussen": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 1000,
+            "minLength": 1
+          },
+          "readOnly": true,
+          "description": "De BETROKKENE die in zijn/haar ROL in een ZAAK heeft geregistreerd dat STATUSsen in die ZAAK bereikt zijn."
+        },
+        "beginGeldigheid": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "title": "Begindatum geldigheid",
+          "description": "**EXPERIMENTEEL** De datum waarop de geldigheidsperiode van de ROL begint binnen de ZAAK."
+        },
+        "eindeGeldigheid": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "title": "Einddatum geldigheid",
+          "description": "**EXPERIMENTEEL** De datum waarop de geldigheidsperiode van de ROL eindigt binnen de ZAAK."
+        }
+      },
+      "required": [
+        "betrokkeneType",
+        "omschrijving",
+        "omschrijvingGeneriek",
+        "registratiedatum",
+        "roltype",
+        "statussen",
+        "url",
+        "uuid",
+        "zaak"
+      ]
+    },
+    "RolNatuurlijkPersoon": {
+      "type": "object",
+      "properties": {
+        "betrokkeneIdentificatie": {
+          "$ref": "#/$defs/NatuurlijkPersoonIdentificatie"
+        },
+        "authenticatieContext": {
+          "title": "authenticatiecontext",
+          "description": "Information about the authentication and mandate (if relevant) that applied when the role was added to the case. It is essential when you later want to retrieve information again which should match certain authentication guarantees, like minimum level of assurance. The exact shape of data depends on the selected `betrokkeneType`.\n\nUse `null` if unknown or when creating a role other than the `initiator`.",
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/DigiDAuthContext"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "RolNietNatuurlijkPersoon": {
+      "type": "object",
+      "properties": {
+        "betrokkeneIdentificatie": {
+          "$ref": "#/$defs/NietNatuurlijkPersoonIdentificatie"
+        },
+        "authenticatieContext": {
+          "title": "authenticatiecontext",
+          "description": "Information about the authentication and mandate (if relevant) that applied when the role was added to the case. It is essential when you later want to retrieve information again which should match certain authentication guarantees, like minimum level of assurance. The exact shape of data depends on the selected `betrokkeneType`.\n\nUse `null` if unknown or when creating a role other than the `initiator`.",
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/eHerkenningAuthContext"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "RolVestiging": {
+      "type": "object",
+      "properties": {
+        "betrokkeneIdentificatie": {
+          "$ref": "#/$defs/VestigingIdentificatie"
+        },
+        "authenticatieContext": {
+          "title": "authenticatiecontext",
+          "description": "Information about the authentication and mandate (if relevant) that applied when the role was added to the case. It is essential when you later want to retrieve information again which should match certain authentication guarantees, like minimum level of assurance. The exact shape of data depends on the selected `betrokkeneType`.\n\nUse `null` if unknown or when creating a role other than the `initiator`.",
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/eHerkenningAuthContext"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "RolOrganisatorischeEenheid": {
+      "type": "object",
+      "properties": {
+        "betrokkeneIdentificatie": {
+          "$ref": "#/$defs/OrganisatorischeEenheidIdentificatie"
+        }
+      }
+    },
+    "RolMedewerker": {
+      "type": "object",
+      "properties": {
+        "betrokkeneIdentificatie": {
+          "$ref": "#/$defs/MedewerkerIdentificatie"
+        }
+      }
+    },
+    "BetrokkeneTypeEnum": {
+      "enum": [
+        "natuurlijk_persoon",
+        "niet_natuurlijk_persoon",
+        "vestiging",
+        "organisatorische_eenheid",
+        "medewerker"
+      ],
+      "type": "string"
+    },
+    "IndicatieMachtigingEnum": {
+      "enum": [
+        "gemachtigde",
+        "machtiginggever"
+      ],
+      "type": "string"
+    },
+    "BlankEnum": {
+      "enum": [
+        ""
+      ]
+    },
+    "ContactPersoonRol": {
+      "type": "object",
+      "properties": {
+        "emailadres": {
+          "type": "string",
+          "format": "email",
+          "title": "Email",
+          "description": "Elektronich postadres waaronder de contactpersoon in de regel bereikbaar is.",
+          "maxLength": 254
+        },
+        "functie": {
+          "type": "string",
+          "description": "De aanduiding van de taken, rechten en plichten die de contactpersoon heeft binnen de organisatie van BETROKKENE. ",
+          "maxLength": 50
+        },
+        "telefoonnummer": {
+          "type": "string",
+          "description": "Telefoonnummer waaronder de contactpersoon in de regel bereikbaar is.",
+          "maxLength": 20
+        },
+        "naam": {
+          "type": "string",
+          "description": "De opgemaakte naam van de contactpersoon namens de BETROKKENE.",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "naam"
+      ]
+    },
+    "NatuurlijkPersoonIdentificatie": {
+      "type": "object",
+      "properties": {
+        "inpBsn": {
+          "type": "string",
+          "description": "Het burgerservicenummer, bedoeld in artikel 1.1 van de Wet algemene bepalingen burgerservicenummer.",
+          "maxLength": 9,
+          "minLength": 9
+        },
+        "anpIdentificatie": {
+          "type": "string",
+          "description": "Het door de gemeente uitgegeven unieke nummer voor een ANDER NATUURLIJK PERSOON",
+          "maxLength": 17
+        },
+        "inpA_nummer": {
+          "type": "string",
+          "description": "Het administratienummer van de persoon, bedoeld in de Wet BRP",
+          "pattern": "^[1-9][0-9]{9}$",
+          "maxLength": 10
+        },
+        "geslachtsnaam": {
+          "type": "string",
+          "description": "De stam van de geslachtsnaam.",
+          "maxLength": 200
+        },
+        "voorvoegselGeslachtsnaam": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "voorletters": {
+          "type": "string",
+          "description": "De verzameling letters die gevormd wordt door de eerste letter van alle in volgorde voorkomende voornamen.",
+          "maxLength": 20
+        },
+        "voornamen": {
+          "type": "string",
+          "description": "Voornamen bij de naam die de persoon wenst te voeren.",
+          "maxLength": 200
+        },
+        "geslachtsaanduiding": {
+          "description": "Een aanduiding die aangeeft of de persoon een man of een vrouw is, of dat het geslacht nog onbekend is.\n\nUitleg bij mogelijke waarden:\n\n* `m` - Man\n* `v` - Vrouw\n* `o` - Onbekend",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/GeslachtsaanduidingEnum"
+            },
+            {
+              "$ref": "#/$defs/BlankEnum"
+            }
+          ]
+        },
+        "geboortedatum": {
+          "type": "string",
+          "maxLength": 18
+        },
+        "verblijfsadres": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/VerblijfsAdres"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subVerblijfBuitenland": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/SubVerblijfBuitenland"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "DigiDAuthContext": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/DigiDAuthContextSourceEnum"
+            }
+          ],
+          "title": "Bron",
+          "description": "DigiD is de enige manier waarop een Natuurlijk Persoon geïdentificeerd kan worden."
+        },
+        "levelOfAssurance": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/DigiDAuthContextLevelOfAssuranceEnum"
+            }
+          ],
+          "title": "Betrouwbaarheidsniveau",
+          "description": "Geeft aan hoe sterk de identiteitsclaim is. Logius definieert de mogelijke betrouwbaarheidsniveaus*en* schrijft voor wat het minimale niveau moet zijn. Het opslaan van deze context stelt portalen in staat om alleen de zaken weer te gegeven met een lager of gelijk betrouwbaarheidsniveau in de op dat moment actieve portaal authenticatie context.\n\nUitleg bij mogelijke waarden:\n\n* `urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport` - DigiD Basis\n* `urn:oasis:names:tc:SAML:2.0:ac:classes:MobileTwoFactorContract` - DigiD Midden\n* `urn:oasis:names:tc:SAML:2.0:ac:classes:Smartcard` - DigiD Substantieel\n* `urn:oasis:names:tc:SAML:2.0:ac:classes:SmartcardPKI` - DigiD Hoog"
+        },
+        "representee": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/DigiDRepresentee"
+            }
+          ],
+          "title": "vertegenwoordigde persoon",
+          "description": "Wanneer de `Rol` voor de gemachtigde geregistreerd wordt, moet de vertegenwoordigde bijgevoegd worden om duidelijk te maken dat er sprake is van een machtiging. Dit maakt het ook het attribuut `mandate` en de context daarbij verplicht. Als een vertegenwoordigde bijgevoegd wordt, moet er ook een aparte `Rol` aangemaakt worden met `rolomschrijvingGeneriek` gelijk aan `belanghebbende` en `indicatieMachtiging` gelijk aan `machtiginggever`."
+        },
+        "mandate": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/DigiDMandate"
+            }
+          ],
+          "title": "machtiging context",
+          "description": "Het attribuut `mandate` is verplicht als een `representee` is gespecificeerd."
+        }
+      },
+      "required": [
+        "levelOfAssurance",
+        "source"
+      ]
+    },
+    "NietNatuurlijkPersoonIdentificatie": {
+      "type": "object",
+      "properties": {
+        "innNnpId": {
+          "type": "string",
+          "description": "Het door een kamer toegekend RSIN voor de INGESCHREVEN NIET-NATUURLIJK PERSOON",
+          "maxLength": 9,
+          "minLength": 9
+        },
+        "annIdentificatie": {
+          "type": "string",
+          "description": "Het door de gemeente uitgegeven unieke nummer voor een ANDER NIET-NATUURLIJK PERSOON",
+          "maxLength": 17
+        },
+        "kvkNummer": {
+          "type": "string",
+          "description": "**EXPERIMENTEEL** Een uniek nummer toegekend door de Kamer van Koophandel",
+          "maxLength": 8
+        },
+        "vestigingsNummer": {
+          "type": "string",
+          "description": "**EXPERIMENTEEL** Een korte unieke aanduiding van de Vestiging.",
+          "maxLength": 24
+        },
+        "statutaireNaam": {
+          "type": "string",
+          "description": "Naam van de niet-natuurlijke persoon zoals deze is vastgelegd in de statuten (rechtspersoon) of in de vennootschapsovereenkomst is overeengekomen (Vennootschap onder firma of Commanditaire vennootschap).",
+          "maxLength": 500
+        },
+        "innRechtsvorm": {
+          "description": "De juridische vorm van de NIET-NATUURLIJK PERSOON.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/InnRechtsvormEnum"
+            },
+            {
+              "$ref": "#/$defs/BlankEnum"
+            }
+          ]
+        },
+        "bezoekadres": {
+          "type": "string",
+          "description": "De gegevens over het adres van de NIET-NATUURLIJK PERSOON",
+          "maxLength": 1000
+        },
+        "verblijfsadres": {
+          "description": "**EXPERIMENTEEL** verblijfsadres",
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/VerblijfsAdres"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subVerblijfBuitenland": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/SubVerblijfBuitenland"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "eHerkenningAuthContext": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EHerkenningAuthContextSourceEnum"
+            }
+          ],
+          "title": "Bron",
+          "description": "eHerkenning is de enige manier waarop een Niet Natuurlijk Persoon of de vestiging van een bedrijf geïdentificeerd kan worden."
+        },
+        "levelOfAssurance": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EHerkenningAuthContextLevelOfAssuranceEnum"
+            }
+          ],
+          "title": "Betrouwbaarheidsniveau",
+          "description": "Geeft aan hoe sterk de identiteitsclaim is. Elektronische Toegangsdiensten definiëren de mogelijke betrouwbaarheidsniveaus. Het opslaan van deze context stelt portalen in staat om alleen de zaken weer te gegeven met een lager of gelijk betrouwbaarheidsniveau in de op dat moment actieve portaal authenticatie context.\n\nUitleg bij mogelijke waarden:\n\n* `urn:etoegang:core:assurance-class:loa1` - Niet bestaand (1)\n* `urn:etoegang:core:assurance-class:loa2` - Laag (2)\n* `urn:etoegang:core:assurance-class:loa2plus` - Laag (2+)\n* `urn:etoegang:core:assurance-class:loa3` - Substantieel (3)\n* `urn:etoegang:core:assurance-class:loa4` - Hoog (4)"
+        },
+        "actingSubject": {
+          "type": "string",
+          "description": "De identificatie is altijd versleuteld en de versleutelingsmethode is specifiek voor de service provider. Bijvoorbeeld: dezelfde fysieke persoon krijgt verschillende identificatiewaarden wanneer diegene bij verschillende service providers authenticeert. Onversleutelde details van de handelende persoon kunnen toegevoegd worden aan het attribuut `contactpersoonRol.naam`.",
+          "maxLength": 100
+        },
+        "representee": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/eHerkenningRepresentee"
+            }
+          ],
+          "title": "vertegenwoordigde partij",
+          "description": "Wanneer de `Rol` voor de gemachtigde geregistreerd wordt, moet de vertegenwoordigde bijgevoegd worden om duidelijk te maken dat er sprake is van een machtiging. Dit maakt het ook het attribuut `mandate` en de context daarbij verplicht. Als een vertegenwoordigde bijgevoegd wordt, moet er ook een aparte `Rol` aangemaakt worden met `rolomschrijvingGeneriek` gelijk aan `belanghebbende` en `indicatieMachtiging` gelijk aan `machtiginggever`."
+        },
+        "mandate": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/eHerkenningMandate"
+            }
+          ],
+          "title": "machtiging context",
+          "description": "`mandate` beschrijft de mate van machtiging voor de vertegenwoordigde aan de gemachtigde. `mandate` is verplicht als een `representee` (vertegenwoordigde) gespecificeerd is."
+        }
+      },
+      "required": [
+        "actingSubject",
+        "levelOfAssurance",
+        "source"
+      ]
+    },
+    "VestigingIdentificatie": {
+      "type": "object",
+      "properties": {
+        "vestigingsNummer": {
+          "type": "string",
+          "description": "Een korte unieke aanduiding van de Vestiging.",
+          "maxLength": 24
+        },
+        "handelsnaam": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 625
+          },
+          "description": "De naam van de vestiging waaronder gehandeld wordt."
+        },
+        "verblijfsadres": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/VerblijfsAdres"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subVerblijfBuitenland": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/SubVerblijfBuitenland"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kvkNummer": {
+          "type": "string",
+          "description": "Een uniek nummer gekoppeld aan de onderneming.",
+          "maxLength": 8
+        }
+      }
+    },
+    "OrganisatorischeEenheidIdentificatie": {
+      "type": "object",
+      "properties": {
+        "identificatie": {
+          "type": "string",
+          "description": "**EXPERIMENTEEL** Een korte identificatie van de organisatorische eenheid. Dit veld wijkt af van de standaard, omdat er 255 karakters zijn toegestaan in plaats van 24",
+          "maxLength": 255
+        },
+        "naam": {
+          "type": "string",
+          "description": "**EXPERIMENTEEL** De feitelijke naam van de organisatorische eenheid. Dit veld wijkt af van de standaard, omdat er 255 karakters zijn toegestaan in plaats van 50",
+          "maxLength": 255
+        },
+        "isGehuisvestIn": {
+          "type": "string",
+          "description": "**EXPERIMENTEEL** Dit veld wijkt af van de standaard, omdat er 255 karakters zijn toegestaan in plaats van 24",
+          "maxLength": 255
+        }
+      }
+    },
+    "MedewerkerIdentificatie": {
+      "type": "object",
+      "properties": {
+        "identificatie": {
+          "type": "string",
+          "description": "**EXPERIMENTEEL** Een korte unieke aanduiding van de MEDEWERKER. Dit veld wijkt af van de standaard, omdat er 128 karakters zijn toegestaan in plaats van 24",
+          "maxLength": 128
+        },
+        "achternaam": {
+          "type": "string",
+          "description": "De achternaam zoals de MEDEWERKER die in het dagelijkse verkeer gebruikt.",
+          "maxLength": 200
+        },
+        "voorletters": {
+          "type": "string",
+          "description": "De verzameling letters die gevormd wordt door de eerste letter van alle in volgorde voorkomende voornamen.",
+          "maxLength": 20
+        },
+        "voorvoegselAchternaam": {
+          "type": "string",
+          "description": "Dat deel van de geslachtsnaam dat voorkomt in Tabel 36 (GBA), voorvoegseltabel, en door een spatie van de geslachtsnaam is",
+          "maxLength": 10
+        }
+      }
+    },
+    "GeslachtsaanduidingEnum": {
+      "enum": [
+        "m",
+        "v",
+        "o"
+      ],
+      "type": "string"
+    },
+    "VerblijfsAdres": {
+      "type": "object",
+      "properties": {
+        "aoaIdentificatie": {
+          "type": "string",
+          "description": "De unieke identificatie van het OBJECT",
+          "maxLength": 100
+        },
+        "wplWoonplaatsNaam": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "gorOpenbareRuimteNaam": {
+          "type": "string",
+          "description": "Een door het bevoegde gemeentelijke orgaan aan een OPENBARE RUIMTE toegekende benaming",
+          "maxLength": 80
+        },
+        "aoaPostcode": {
+          "type": "string",
+          "maxLength": 7
+        },
+        "aoaHuisnummer": {
+          "type": "integer",
+          "maximum": 99999,
+          "minimum": 0
+        },
+        "aoaHuisletter": {
+          "type": "string",
+          "maxLength": 1
+        },
+        "aoaHuisnummertoevoeging": {
+          "type": "string",
+          "maxLength": 4
+        },
+        "inpLocatiebeschrijving": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "aoaHuisnummer",
+        "aoaIdentificatie",
+        "gorOpenbareRuimteNaam",
+        "wplWoonplaatsNaam"
+      ]
+    },
+    "SubVerblijfBuitenland": {
+      "type": "object",
+      "properties": {
+        "lndLandcode": {
+          "type": "string",
+          "description": "De code, behorende bij de landnaam, zoals opgenomen in de Land/Gebied-tabel van de BRP.",
+          "maxLength": 4
+        },
+        "lndLandnaam": {
+          "type": "string",
+          "description": "De naam van het land, zoals opgenomen in de Land/Gebied-tabel van de BRP.",
+          "maxLength": 40
+        },
+        "subAdresBuitenland_1": {
+          "type": "string",
+          "maxLength": 35
+        },
+        "subAdresBuitenland_2": {
+          "type": "string",
+          "maxLength": 35
+        },
+        "subAdresBuitenland_3": {
+          "type": "string",
+          "maxLength": 35
+        }
+      },
+      "required": [
+        "lndLandcode",
+        "lndLandnaam"
+      ]
+    },
+    "DigiDAuthContextSourceEnum": {
+      "enum": [
+        "digid"
+      ],
+      "type": "string"
+    },
+    "DigiDAuthContextLevelOfAssuranceEnum": {
+      "enum": [
+        "urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport",
+        "urn:oasis:names:tc:SAML:2.0:ac:classes:MobileTwoFactorContract",
+        "urn:oasis:names:tc:SAML:2.0:ac:classes:Smartcard",
+        "urn:oasis:names:tc:SAML:2.0:ac:classes:SmartcardPKI"
+      ],
+      "type": "string"
+    },
+    "DigiDRepresentee": {
+      "type": "object",
+      "properties": {
+        "identifierType": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/DigiDRepresenteeIdentifierTypeEnum"
+            }
+          ],
+          "title": "Identificatie type",
+          "description": "Geeft aan hoe de `identifier` waarde geïnterpreteerd moet worden. DigiD en DigiD Machtigen ondersteunen alleen BSN"
+        },
+        "identifier": {
+          "type": "string",
+          "title": "Identificatie",
+          "description": "BSN van de persoon die vertegenwoordigd wordt. Een BSN moet voldoen aan de 11-proef",
+          "maxLength": 9,
+          "minLength": 9
+        }
+      },
+      "required": [
+        "identifier",
+        "identifierType"
+      ]
+    },
+    "DigiDMandate": {
+      "type": "object",
+      "properties": {
+        "services": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DigiDMandateService"
+          }
+        }
+      },
+      "required": [
+        "services"
+      ]
+    },
+    "InnRechtsvormEnum": {
+      "enum": [
+        "besloten_vennootschap",
+        "cooperatie_europees_economische_samenwerking",
+        "europese_cooperatieve_venootschap",
+        "europese_naamloze_vennootschap",
+        "kerkelijke_organisatie",
+        "naamloze_vennootschap",
+        "onderlinge_waarborg_maatschappij",
+        "overig_privaatrechtelijke_rechtspersoon",
+        "stichting",
+        "vereniging",
+        "vereniging_van_eigenaars",
+        "publiekrechtelijke_rechtspersoon",
+        "vennootschap_onder_firma",
+        "maatschap",
+        "rederij",
+        "commanditaire_vennootschap",
+        "kapitaalvennootschap_binnen_eer",
+        "overige_buitenlandse_rechtspersoon_vennootschap",
+        "kapitaalvennootschap_buiten_eer"
+      ],
+      "type": "string"
+    },
+    "EHerkenningAuthContextSourceEnum": {
+      "enum": [
+        "eherkenning"
+      ],
+      "type": "string"
+    },
+    "EHerkenningAuthContextLevelOfAssuranceEnum": {
+      "enum": [
+        "urn:etoegang:core:assurance-class:loa1",
+        "urn:etoegang:core:assurance-class:loa2",
+        "urn:etoegang:core:assurance-class:loa2plus",
+        "urn:etoegang:core:assurance-class:loa3",
+        "urn:etoegang:core:assurance-class:loa4"
+      ],
+      "type": "string"
+    },
+    "eHerkenningRepresentee": {
+      "type": "object",
+      "properties": {
+        "identifierType": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EHerkenningRepresenteeIdentifierTypeEnum"
+            }
+          ],
+          "title": "Identificatie type",
+          "description": "Geeft aan hoe de `identifier` waarde geïnterpreteerd moet worden. EHerkenning ondersteunt alleen BSN en KVK-nummer"
+        },
+        "identifier": {
+          "type": "string",
+          "title": "Identificatie",
+          "description": "Identificatie van de vertegenwoordigde persoon of het vertegenwoordigde bedrijf",
+          "maxLength": 9
+        }
+      },
+      "required": [
+        "identifier",
+        "identifierType"
+      ]
+    },
+    "eHerkenningMandate": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/RoleEnum"
+            }
+          ],
+          "title": "Rol",
+          "description": "De rol van een machtiging, meestal gegeven via juridische procedures"
+        },
+        "services": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/eHerkenningService"
+          }
+        }
+      },
+      "required": [
+        "services"
+      ]
+    },
+    "DigiDRepresenteeIdentifierTypeEnum": {
+      "enum": [
+        "bsn"
+      ],
+      "type": "string"
+    },
+    "DigiDMandateService": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "service ID"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "EHerkenningRepresenteeIdentifierTypeEnum": {
+      "enum": [
+        "bsn",
+        "kvkNummer"
+      ],
+      "type": "string"
+    },
+    "RoleEnum": {
+      "enum": [
+        "bewindvoerder",
+        "curator",
+        "mentor"
+      ],
+      "type": "string"
+    },
+    "eHerkenningService": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Service ID",
+          "description": "De ServiceID uit de servicecatalogus"
+        },
+        "uuid": {
+          "type": "string",
+          "format": "uuid",
+          "title": "Service UUID",
+          "description": "De ServiceUUID uit de servicecatalogus"
+        }
+      },
+      "required": [
+        "id",
+        "uuid"
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+# Metadata volgens de publiccode.yml-standaard, zodat dit project vindbaar is.
+# Meer informatie: https://github.com/publiccodeyml/publiccode.yml
+publiccodeYmlVersion: "0.5"
+
+name: ZGW Next
+url: "https://github.com/tiltshiftnl/zgw-next"
+landingURL: "https://www.tiltshift.nl/zgw-next/"
+softwareType: standalone/other
+platforms:
+  - web
+developmentStatus: concept
+
+description:
+  nl:
+    shortDescription: API-specificaties naast ZGW 1.x, ontworpen vanuit externe use cases
+    longDescription: >
+      ZGW Next is een set API-specificaties naast de ZGW 1.x API's voor
+      zaakgericht werken. De API's worden van buiten naar binnen ontworpen:
+      vanuit wat iemand buiten het zakendomein nodig heeft. Per domein zijn er
+      een conceptueel model, JSON Schema's en API's, beschreven in OpenAPI.
+    features:
+      - Conceptuele modellen per domein
+      - JSON Schema's met een eigen URI
+      - OpenAPI-documenten volgens de NLGov REST API Design Rules
+
+legal:
+  license: EUPL-1.2
+  mainCopyrightOwner: Tiltshift
+
+intendedAudience:
+  countries:
+    - NL
+  scope:
+    - government
+
+localisation:
+  availableLanguages:
+    - nl
+  localisationReady: false
+
+maintenance:
+  type: community
+  contacts:
+    - name: Tiltshift
+      email: info@tiltshift.nl

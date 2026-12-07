@@ -1,0 +1,183 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ZGW Next: zaak-inzage",
+    "version": "0.1.0",
+    "description": "Geeft één zaak met alles wat erbij hoort.",
+    "contact": {
+      "name": "Tiltshift",
+      "url": "https://github.com/tiltshiftnl/zgw-next",
+      "email": "info@tiltshift.nl"
+    },
+    "license": {
+      "name": "EUPL-1.2",
+      "identifier": "EUPL-1.2"
+    }
+  },
+  "externalDocs": {
+    "description": "Uitleg en conceptueel model",
+    "url": "https://www.tiltshift.nl/zgw-next/domeinen/zaken/zaak-inzage.html"
+  },
+  "servers": [
+    {
+      "url": "https://api.example.com/zgw-next/v0",
+      "description": "Voorbeeld. Elke organisatie biedt de API aan op een eigen adres."
+    }
+  ],
+  "tags": [
+    {
+      "name": "Zaken",
+      "description": "Het domein Zaken."
+    }
+  ],
+  "paths": {
+    "/zaak-inzage/{uuid}": {
+      "get": {
+        "operationId": "getZaakInzage",
+        "summary": "Een zaak inzien",
+        "description": "Geeft één zaak met alles wat erbij hoort.",
+        "tags": [
+          "Zaken"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "De uuid van de zaak.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "De zaak met het zaaktype, de statussen, het resultaat, de besluiten, rollen, documenten en zaakobjecten.",
+            "headers": {
+              "API-Version": {
+                "description": "De volledige versie van de API.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "0.1.0"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../../../schemas/zaken/v0/ZaakInzage.schema.json"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ongeldig verzoek",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                },
+                "example": {
+                  "status": 400,
+                  "title": "Ongeldig verzoek",
+                  "detail": "Ongeldig verzoek."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Niet geauthenticeerd",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                },
+                "example": {
+                  "status": 401,
+                  "title": "Niet geauthenticeerd",
+                  "detail": "Niet geauthenticeerd."
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Geen toegang",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                },
+                "example": {
+                  "status": 403,
+                  "title": "Geen toegang",
+                  "detail": "Geen toegang."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Niet gevonden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                },
+                "example": {
+                  "status": 404,
+                  "title": "Niet gevonden",
+                  "detail": "Niet gevonden."
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ProblemDetails": {
+        "type": "object",
+        "description": "Foutmelding volgens RFC 9457.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string",
+            "format": "uri-reference"
+          }
+        },
+        "required": [
+          "status",
+          "title",
+          "detail"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Vereist de scopes zaken.lezen, catalogi.lezen en besluiten.lezen."
+      }
+    }
+  }
+}

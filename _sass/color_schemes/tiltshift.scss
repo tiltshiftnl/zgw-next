@@ -1,0 +1,22 @@
+// Tiltshift-merk, zie https://www.tiltshift.nl/design-system/
+
+$color-scheme: light;
+$body-font-family: "AtkinsonHyperlegible", verdana, sans-serif;
+$body-background-color: #fff;
+$body-heading-color: $ts-zwart;
+$body-text-color: $ts-zwart;
+$link-color: $ts-zwart;
+$nav-child-link-color: $ts-zwart;
+$sidebar-color: #fff;
+$base-button-color: $ts-grijs;
+$btn-primary-color: $ts-zwart;
+$code-background-color: $ts-grijs;
+$feedback-color: $ts-grijs;
+$table-background-color: #fff;
+$search-background-color: #fff;
+$search-result-preview-color: $ts-zwart;
+$border-color: $ts-grijs;
+$border-radius: 0;
+$header-height: 4.375rem; // 70px, net als de navigatiebalk op tiltshift.nl
+
+@import "./vendor/accessible-pygments/github-dark";

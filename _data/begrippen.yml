@@ -1,0 +1,82 @@
+# Begrippen van ZGW Next, per domein.
+# inzage/overzicht: welk deel van het begrip /zaak-inzage en /zaakoverzicht laten zien.
+- begrip: Zaak
+  domein: Zaken
+  betekenis: Het werk van de organisatie. Elke organisatie deelt dat zelf in.
+  bron: ZGW 1.x
+  schema: schemas/zaken/v0/Zaak.schema.json
+  inzage: Volledig
+  overzicht: Samengevat
+
+- begrip: Zaaktype
+  domein: Zaken
+  betekenis: Wat er in een zaak kan gebeuren, zoals welke statussen er zijn.
+  bron: ZGW 1.x
+  schema: schemas/zaken/v0/Zaaktype.schema.json
+  inzage: Volledig
+  overzicht: Naam
+
+- begrip: Status
+  domein: Zaken
+  betekenis: Hoever de organisatie is met de zaak.
+  bron: ZGW 1.x
+  schema: schemas/zaken/v0/Status.schema.json
+  inzage: Alle
+  overzicht: Laatste
+
+- begrip: Resultaat
+  domein: Zaken
+  betekenis: Waarmee de zaak eindigt.
+  bron: ZGW 1.x
+  schema: schemas/zaken/v0/Resultaat.schema.json
+  inzage: Ja
+  overzicht: Nog te bepalen
+
+- begrip: Besluit
+  domein: Zaken
+  betekenis: Een formele beslissing die uit de zaak volgt.
+  bron: ZGW 1.x
+  schema: schemas/zaken/v0/Besluit.schema.json
+  inzage: Alle
+  overzicht: Nog te bepalen
+
+- begrip: Rol
+  domein: Zaken
+  betekenis: Wie bij de zaak betrokken is, en hoe.
+  bron: ZGW 1.x
+  schema: schemas/zaken/v0/Rol.schema.json
+  inzage: Alle
+  overzicht: Nog te bepalen
+
+- begrip: Document
+  domein: Zaken
+  betekenis: Een document dat bij de zaak hoort.
+  bron: ZGW 1.x
+  schema: schemas/zaken/v0/Document.schema.json
+  inzage: Alle
+  overzicht: Nog te bepalen
+
+- begrip: Zaakobject
+  domein: Zaken
+  betekenis: Waar de zaak over gaat.
+  bron: ZGW 1.x
+  schema: schemas/zaken/v0/Zaakobject.schema.json
+  inzage: Alle
+  overzicht: Nog te bepalen
+
+- begrip: Aanvraag
+  domein: MijnServices
+  betekenis: Wat een burger of bedrijf van de overheid wil krijgen, los van hoe de organisatie dat behandelt.
+  bron: MijnServices
+  schema: schemas/mijnservices/v0/Aanvraag.schema.json
+
+- begrip: Uitkomst
+  domein: MijnServices
+  betekenis: "Hoe het voor de aanvrager met de aanvraag staat: `loopt`, `toegekend` of `afgewezen`."
+  bron: MijnServices
+  schema: schemas/mijnservices/v0/Uitkomst.schema.json
+
+- begrip: Aanvrager
+  domein: MijnServices
+  betekenis: De burger of het bedrijf dat een aanvraag doet.
+  bron: MijnServices

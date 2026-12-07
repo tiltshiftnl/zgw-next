@@ -1,0 +1,2230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.tiltshift.nl/zgw-next/schemas/zaken/v0/Zaakobject.schema.json",
+  "$comment": "Afgeleid van ZaakObject in de OpenAPI-specificatie van Open Zaak: https://github.com/open-zaak/open-zaak/blob/ab58088f3bf91d83a0fb953920c499e2744f4d4a/src/openzaak/components/zaken/openapi.yaml (EUPL-1.2)",
+  "title": "Zaakobject",
+  "description": "Waar de zaak over gaat.",
+  "oneOf": [
+    {
+      "properties": {
+        "objectType": {
+          "const": "adres"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/adres_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "besluit"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/besluit_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "buurt"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/buurt_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "enkelvoudig_document"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/enkelvoudig_document_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "gemeente"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/gemeente_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "gemeentelijke_openbare_ruimte"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/gemeentelijke_openbare_ruimte_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "huishouden"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/huishouden_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "inrichtingselement"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/inrichtingselement_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "kadastrale_onroerende_zaak"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/kadastrale_onroerende_zaak_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "kunstwerkdeel"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/kunstwerkdeel_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "maatschappelijke_activiteit"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/maatschappelijke_activiteit_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "medewerker"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/medewerker_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "natuurlijk_persoon"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/natuurlijk_persoon_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "niet_natuurlijk_persoon"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/niet_natuurlijk_persoon_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "openbare_ruimte"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/openbare_ruimte_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "product"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/product_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "organisatorische_eenheid"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/organisatorische_eenheid_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "pand"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/pand_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "spoorbaandeel"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/spoorbaandeel_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "status"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/status_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "terreindeel"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/terreindeel_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "terrein_gebouwd_object"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/terrein_gebouwd_object_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "vestiging"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/vestiging_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "waterdeel"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/waterdeel_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "wegdeel"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/wegdeel_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "wijk"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/wijk_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "woonplaats"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/woonplaats_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "woz_deelobject"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/woz_deelobject_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "woz_object"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/woz_object_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "woz_waarde"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/woz_waarde_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "zakelijk_recht"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/zakelijk_recht_ZaakObjectSerializer"
+        }
+      ]
+    },
+    {
+      "properties": {
+        "objectType": {
+          "const": "overige"
+        }
+      },
+      "required": [
+        "objectType"
+      ],
+      "allOf": [
+        {
+          "$ref": "#/$defs/overige_ZaakObjectSerializer"
+        }
+      ]
+    }
+  ],
+  "$defs": {
+    "adres_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectAdres"
+        }
+      ]
+    },
+    "besluit_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        }
+      ]
+    },
+    "buurt_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectBuurt"
+        }
+      ]
+    },
+    "enkelvoudig_document_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        }
+      ]
+    },
+    "gemeente_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectGemeente"
+        }
+      ]
+    },
+    "gemeentelijke_openbare_ruimte_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectGemeentelijkeOpenbareRuimte"
+        }
+      ]
+    },
+    "huishouden_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectHuishouden"
+        }
+      ]
+    },
+    "inrichtingselement_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectInrichtingselement"
+        }
+      ]
+    },
+    "kadastrale_onroerende_zaak_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectKadastraleOnroerendeZaak"
+        }
+      ]
+    },
+    "kunstwerkdeel_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectKunstwerkdeel"
+        }
+      ]
+    },
+    "maatschappelijke_activiteit_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectMaatschappelijkeActiviteit"
+        }
+      ]
+    },
+    "medewerker_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_MedewerkerIdentificatie"
+        }
+      ]
+    },
+    "natuurlijk_persoon_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_NatuurlijkPersoonIdentificatie"
+        }
+      ]
+    },
+    "niet_natuurlijk_persoon_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_NietNatuurlijkPersoonIdentificatie"
+        }
+      ]
+    },
+    "openbare_ruimte_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectOpenbareRuimte"
+        }
+      ]
+    },
+    "product_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        }
+      ]
+    },
+    "organisatorische_eenheid_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_OrganisatorischeEenheidIdentificatie"
+        }
+      ]
+    },
+    "pand_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectPand"
+        }
+      ]
+    },
+    "spoorbaandeel_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectSpoorbaandeel"
+        }
+      ]
+    },
+    "status_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        }
+      ]
+    },
+    "terreindeel_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectTerreindeel"
+        }
+      ]
+    },
+    "terrein_gebouwd_object_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectTerreinGebouwdObject"
+        }
+      ]
+    },
+    "vestiging_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_VestigingIdentificatie"
+        }
+      ]
+    },
+    "waterdeel_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectWaterdeel"
+        }
+      ]
+    },
+    "wegdeel_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectWegdeel"
+        }
+      ]
+    },
+    "wijk_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectWijk"
+        }
+      ]
+    },
+    "woonplaats_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectWoonplaats"
+        }
+      ]
+    },
+    "woz_deelobject_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectWozDeelobject"
+        }
+      ]
+    },
+    "woz_object_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectWozObject"
+        }
+      ]
+    },
+    "woz_waarde_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectWozWaarde"
+        }
+      ]
+    },
+    "zakelijk_recht_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectZakelijkRecht"
+        }
+      ]
+    },
+    "overige_ZaakObjectSerializer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Base_ZaakObjectSerializer"
+        },
+        {
+          "$ref": "#/$defs/object_identificatie_ObjectOverige"
+        }
+      ]
+    },
+    "Base_ZaakObjectSerializer": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "readOnly": true,
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "URL-referentie naar dit object. Dit is de unieke identificatie en locatie van dit object."
+        },
+        "uuid": {
+          "type": "string",
+          "format": "uuid",
+          "readOnly": true,
+          "description": "Unieke resource identifier (UUID4)"
+        },
+        "zaak": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL-referentie naar de ZAAK.",
+          "maxLength": 1000,
+          "minLength": 1
+        },
+        "object": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL-referentie naar de resource die het OBJECT beschrijft.",
+          "maxLength": 1000
+        },
+        "zaakobjecttype": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri",
+          "description": "URL-referentie naar het ZAAKOBJECTTYPE (in de Catalogi API).",
+          "maxLength": 1000
+        },
+        "objectType": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ObjectTypeEnum"
+            }
+          ],
+          "description": "Beschrijft het type OBJECT gerelateerd aan de ZAAK. Als er geen passend type is, dan moet het type worden opgegeven onder `objectTypeOverige`.\n\nUitleg bij mogelijke waarden:\n\n* `adres` - Adres\n* `besluit` - Besluit\n* `buurt` - Buurt\n* `enkelvoudig_document` - Enkelvoudig document\n* `gemeente` - Gemeente\n* `gemeentelijke_openbare_ruimte` - Gemeentelijke openbare ruimte\n* `huishouden` - Huishouden\n* `inrichtingselement` - Inrichtingselement\n* `kadastrale_onroerende_zaak` - Kadastrale onroerende zaak\n* `kunstwerkdeel` - Kunstwerkdeel\n* `maatschappelijke_activiteit` - Maatschappelijke activiteit\n* `medewerker` - Medewerker\n* `natuurlijk_persoon` - Natuurlijk persoon\n* `niet_natuurlijk_persoon` - Niet-natuurlijk persoon\n* `product` - **EXPERIMENTEEL**: Product\n* `openbare_ruimte` - Openbare ruimte\n* `organisatorische_eenheid` - Organisatorische eenheid\n* `pand` - Pand\n* `spoorbaandeel` - Spoorbaandeel\n* `status` - Status\n* `terreindeel` - Terreindeel\n* `terrein_gebouwd_object` - Terrein gebouwd object\n* `vestiging` - Vestiging\n* `waterdeel` - Waterdeel\n* `wegdeel` - Wegdeel\n* `wijk` - Wijk\n* `woonplaats` - Woonplaats\n* `woz_deelobject` - Woz deel object\n* `woz_object` - Woz object\n* `woz_waarde` - Woz waarde\n* `zakelijk_recht` - Zakelijk recht\n* `overige` - Overige"
+        },
+        "objectTypeOverige": {
+          "type": "string",
+          "description": "Beschrijft het type OBJECT als `objectType` de waarde \"overige\" heeft.",
+          "pattern": "[a-z_]+",
+          "maxLength": 100
+        },
+        "objectTypeOverigeDefinitie": {
+          "title": "definitie object type overige",
+          "description": "Verwijzing naar het schema van het type OBJECT als `objectType` de waarde \"overige\" heeft.\n\n* De URL referentie moet naar een JSON endpoint   wijzen waarin het objecttype gedefinieerd is, inclusief het   [JSON-schema](https://json-schema.org/).\n* Gebruik het `schema` attribuut om te verwijzen naar het schema binnen   de objecttype resource (deze gebruikt het   [jq](http://stedolan.github.io/jq/) formaat.\n* Gebruik het `objectData` attribuut om te verwijzen naar de gegevens   binnen het OBJECT. Deze gebruikt ook het   [jq](http://stedolan.github.io/jq/) formaat.\n\nIndien je hier gebruikt van maakt, dan moet je een OBJECT url opgeven en is het gebruik van objectIdentificatie niet mogelijk. De opgegeven OBJECT url wordt gevalideerd tegen het schema van het opgegeven objecttype.",
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/ObjectTypeOverigeDefinitie"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relatieomschrijving": {
+          "type": "string",
+          "description": "Omschrijving van de betrekking tussen de ZAAK en het OBJECT.",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "objectType",
+        "url",
+        "uuid",
+        "zaak"
+      ]
+    },
+    "object_identificatie_ObjectAdres": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectAdres"
+        }
+      }
+    },
+    "object_identificatie_ObjectBuurt": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectBuurt"
+        }
+      }
+    },
+    "object_identificatie_ObjectGemeente": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectGemeente"
+        }
+      }
+    },
+    "object_identificatie_ObjectGemeentelijkeOpenbareRuimte": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectGemeentelijkeOpenbareRuimte"
+        }
+      }
+    },
+    "object_identificatie_ObjectHuishouden": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectHuishouden"
+        }
+      }
+    },
+    "object_identificatie_ObjectInrichtingselement": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectInrichtingselement"
+        }
+      }
+    },
+    "object_identificatie_ObjectKadastraleOnroerendeZaak": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectKadastraleOnroerendeZaak"
+        }
+      }
+    },
+    "object_identificatie_ObjectKunstwerkdeel": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectKunstwerkdeel"
+        }
+      }
+    },
+    "object_identificatie_ObjectMaatschappelijkeActiviteit": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectMaatschappelijkeActiviteit"
+        }
+      }
+    },
+    "object_identificatie_MedewerkerIdentificatie": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/MedewerkerIdentificatie"
+        }
+      }
+    },
+    "object_identificatie_NatuurlijkPersoonIdentificatie": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/NatuurlijkPersoonIdentificatie"
+        }
+      }
+    },
+    "object_identificatie_NietNatuurlijkPersoonIdentificatie": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/NietNatuurlijkPersoonIdentificatie"
+        }
+      }
+    },
+    "object_identificatie_ObjectOpenbareRuimte": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectOpenbareRuimte"
+        }
+      }
+    },
+    "object_identificatie_OrganisatorischeEenheidIdentificatie": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/OrganisatorischeEenheidIdentificatie"
+        }
+      }
+    },
+    "object_identificatie_ObjectPand": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectPand"
+        }
+      }
+    },
+    "object_identificatie_ObjectSpoorbaandeel": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectSpoorbaandeel"
+        }
+      }
+    },
+    "object_identificatie_ObjectTerreindeel": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectTerreindeel"
+        }
+      }
+    },
+    "object_identificatie_ObjectTerreinGebouwdObject": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectTerreinGebouwdObject"
+        }
+      }
+    },
+    "object_identificatie_VestigingIdentificatie": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/VestigingIdentificatie"
+        }
+      }
+    },
+    "object_identificatie_ObjectWaterdeel": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectWaterdeel"
+        }
+      }
+    },
+    "object_identificatie_ObjectWegdeel": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectWegdeel"
+        }
+      }
+    },
+    "object_identificatie_ObjectWijk": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectWijk"
+        }
+      }
+    },
+    "object_identificatie_ObjectWoonplaats": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectWoonplaats"
+        }
+      }
+    },
+    "object_identificatie_ObjectWozDeelobject": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectWozDeelobject"
+        }
+      }
+    },
+    "object_identificatie_ObjectWozObject": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectWozObject"
+        }
+      }
+    },
+    "object_identificatie_ObjectWozWaarde": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectWozWaarde"
+        }
+      }
+    },
+    "object_identificatie_ObjectZakelijkRecht": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectZakelijkRecht"
+        }
+      }
+    },
+    "object_identificatie_ObjectOverige": {
+      "type": "object",
+      "properties": {
+        "objectIdentificatie": {
+          "$ref": "#/$defs/ObjectOverige"
+        }
+      }
+    },
+    "ObjectTypeEnum": {
+      "enum": [
+        "adres",
+        "besluit",
+        "buurt",
+        "enkelvoudig_document",
+        "gemeente",
+        "gemeentelijke_openbare_ruimte",
+        "huishouden",
+        "inrichtingselement",
+        "kadastrale_onroerende_zaak",
+        "kunstwerkdeel",
+        "maatschappelijke_activiteit",
+        "medewerker",
+        "natuurlijk_persoon",
+        "niet_natuurlijk_persoon",
+        "product",
+        "openbare_ruimte",
+        "organisatorische_eenheid",
+        "pand",
+        "spoorbaandeel",
+        "status",
+        "terreindeel",
+        "terrein_gebouwd_object",
+        "vestiging",
+        "waterdeel",
+        "wegdeel",
+        "wijk",
+        "woonplaats",
+        "woz_deelobject",
+        "woz_object",
+        "woz_waarde",
+        "zakelijk_recht",
+        "overige"
+      ],
+      "type": "string"
+    },
+    "ObjectTypeOverigeDefinitie": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "title": "Objecttype-URL",
+          "description": "URL-referentie naar de objecttype resource in een API. Deze resource moet de [JSON-schema](https://json-schema.org/)-definitie van het objecttype bevatten.",
+          "maxLength": 1000
+        },
+        "schema": {
+          "type": "string",
+          "title": "schema-pad",
+          "description": "Een geldige [jq](http://stedolan.github.io/jq/) expressie. Dit wordt gecombineerd met de resource uit het `url`-attribuut om het schema van het objecttype uit te lezen. Bijvoorbeeld: `.jsonSchema`.",
+          "maxLength": 100
+        },
+        "objectData": {
+          "type": "string",
+          "title": "objectgegevens-pad",
+          "description": "Een geldige [jq](http://stedolan.github.io/jq/) expressie. Dit wordt gecombineerd met de JSON data uit de OBJECT url om de objectgegevens uit te lezen en de vorm van de gegevens tegen het schema te valideren. Bijvoorbeeld: `.record.data`.",
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "objectData",
+        "schema",
+        "url"
+      ]
+    },
+    "ObjectAdres": {
+      "type": "object",
+      "properties": {
+        "identificatie": {
+          "type": "string",
+          "description": "De unieke identificatie van het OBJECT",
+          "maxLength": 100
+        },
+        "wplWoonplaatsNaam": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "gorOpenbareRuimteNaam": {
+          "type": "string",
+          "description": "Een door het bevoegde gemeentelijke orgaan aan een OPENBARE RUIMTE toegekende benaming",
+          "maxLength": 80
+        },
+        "huisnummer": {
+          "type": "integer",
+          "maximum": 99999,
+          "minimum": 0
+        },
+        "huisletter": {
+          "type": "string",
+          "maxLength": 1
+        },
+        "huisnummertoevoeging": {
+          "type": "string",
+          "maxLength": 4
+        },
+        "postcode": {
+          "type": "string",
+          "maxLength": 7
+        }
+      },
+      "required": [
+        "gorOpenbareRuimteNaam",
+        "huisnummer",
+        "wplWoonplaatsNaam"
+      ]
+    },
+    "ObjectBuurt": {
+      "type": "object",
+      "properties": {
+        "buurtCode": {
+          "type": "string",
+          "description": "De code behorende bij de naam van de buurt",
+          "maxLength": 2
+        },
+        "buurtNaam": {
+          "type": "string",
+          "description": "De naam van de buurt, zoals die door het CBS wordt gebruikt.",
+          "maxLength": 40
+        },
+        "gemGemeenteCode": {
+          "type": "string",
+          "description": "Een numerieke aanduiding waarmee een Nederlandse gemeente uniek wordt aangeduid",
+          "maxLength": 4
+        },
+        "wykWijkCode": {
+          "type": "string",
+          "description": "De code behorende bij de naam van de wijk",
+          "maxLength": 2
+        }
+      },
+      "required": [
+        "buurtCode",
+        "buurtNaam",
+        "gemGemeenteCode",
+        "wykWijkCode"
+      ]
+    },
+    "ObjectGemeente": {
+      "type": "object",
+      "properties": {
+        "gemeenteNaam": {
+          "type": "string",
+          "description": "De officiële door de gemeente vastgestelde gemeentenaam.",
+          "maxLength": 80
+        },
+        "gemeenteCode": {
+          "type": "string",
+          "description": "Een numerieke aanduiding waarmee een Nederlandse gemeente uniek wordt aangeduid",
+          "maxLength": 4
+        }
+      },
+      "required": [
+        "gemeenteCode",
+        "gemeenteNaam"
+      ]
+    },
+    "ObjectGemeentelijkeOpenbareRuimte": {
+      "type": "object",
+      "properties": {
+        "identificatie": {
+          "type": "string",
+          "description": "De unieke identificatie van het OBJECT",
+          "maxLength": 100
+        },
+        "openbareRuimteNaam": {
+          "type": "string",
+          "description": "Een door het bevoegde gemeentelijke orgaan aan een OPENBARE RUIMTE toegekende benaming",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "identificatie",
+        "openbareRuimteNaam"
+      ]
+    },
+    "ObjectHuishouden": {
+      "type": "object",
+      "properties": {
+        "nummer": {
+          "type": "string",
+          "description": "Uniek identificerend administratienummer van een huishouden zoals toegekend door de gemeente waarin het huishouden woonachtig is.",
+          "maxLength": 12
+        },
+        "isGehuisvestIn": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/ObjectTerreinGebouwdObject"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "nummer"
+      ]
+    },
+    "ObjectInrichtingselement": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ObjectInrichtingselementTypeEnum"
+            }
+          ],
+          "description": "Specificatie van de aard van het inrichtingselement.\n\nUitleg bij mogelijke waarden:\n\n* `bak` - Bak\n* `bord` - Bord\n* `installatie` - Installatie\n* `kast` - Kast\n* `mast` - Mast\n* `paal` - Paal\n* `sensor` - Sensor\n* `straatmeubilair` - Straatmeubilair\n* `waterinrichtingselement` - Waterinrichtingselement\n* `weginrichtingselement` - Weginrichtingselement"
+        },
+        "identificatie": {
+          "type": "string",
+          "description": "De unieke identificatie van het OBJECT",
+          "maxLength": 100
+        },
+        "naam": {
+          "type": "string",
+          "description": "De benaming van het OBJECT",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "identificatie",
+        "type"
+      ]
+    },
+    "ObjectKadastraleOnroerendeZaak": {
+      "type": "object",
+      "properties": {
+        "kadastraleIdentificatie": {
+          "type": "string",
+          "description": "De unieke identificatie van het OBJECT",
+          "maxLength": 100
+        },
+        "kadastraleAanduiding": {
+          "type": "string",
+          "description": "De typering van de kadastrale aanduiding van een onroerende zaak conform Kadaster",
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "kadastraleAanduiding",
+        "kadastraleIdentificatie"
+      ]
+    },
+    "ObjectKunstwerkdeel": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ObjectKunstwerkdeelTypeEnum"
+            }
+          ],
+          "description": "Specificatie van het soort Kunstwerk waartoe het kunstwerkdeel behoort.\n\nUitleg bij mogelijke waarden:\n\n* `keermuur` - Keermuur\n* `overkluizing` - Overkluizing\n* `duiker` - Duiker\n* `faunavoorziening` - Faunavoorziening\n* `vispassage` - Vispassage\n* `bodemval` - Bodemval\n* `coupure` - Coupure\n* `ponton` - Ponton\n* `voorde` - Voorde\n* `hoogspanningsmast` - Hoogspanningsmast\n* `gemaal` - Gemaal\n* `perron` - Perron\n* `sluis` - Sluis\n* `strekdam` - Strekdam\n* `steiger` - Steiger\n* `stuw` - Stuw"
+        },
+        "identificatie": {
+          "type": "string",
+          "description": "De unieke identificatie van het OBJECT",
+          "maxLength": 100
+        },
+        "naam": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "identificatie",
+        "naam",
+        "type"
+      ]
+    },
+    "ObjectMaatschappelijkeActiviteit": {
+      "type": "object",
+      "properties": {
+        "kvkNummer": {
+          "type": "string",
+          "description": "Landelijk uniek identificerend administratienummer van een MAATSCHAPPELIJKE ACTIVITEIT zoals toegewezen door de Kamer van Koophandel (KvK).",
+          "maxLength": 8
+        },
+        "handelsnaam": {
+          "type": "string",
+          "description": "De naam waaronder de onderneming handelt.",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "handelsnaam",
+        "kvkNummer"
+      ]
+    },
+    "MedewerkerIdentificatie": {
+      "type": "object",
+      "properties": {
+        "identificatie": {
+          "type": "string",
+          "description": "**EXPERIMENTEEL** Een korte unieke aanduiding van de MEDEWERKER. Dit veld wijkt af van de standaard, omdat er 128 karakters zijn toegestaan in plaats van 24",
+          "maxLength": 128
+        },
+        "achternaam": {
+          "type": "string",
+          "description": "De achternaam zoals de MEDEWERKER die in het dagelijkse verkeer gebruikt.",
+          "maxLength": 200
+        },
+        "voorletters": {
+          "type": "string",
+          "description": "De verzameling letters die gevormd wordt door de eerste letter van alle in volgorde voorkomende voornamen.",
+          "maxLength": 20
+        },
+        "voorvoegselAchternaam": {
+          "type": "string",
+          "description": "Dat deel van de geslachtsnaam dat voorkomt in Tabel 36 (GBA), voorvoegseltabel, en door een spatie van de geslachtsnaam is",
+          "maxLength": 10
+        }
+      }
+    },
+    "NatuurlijkPersoonIdentificatie": {
+      "type": "object",
+      "properties": {
+        "inpBsn": {
+          "type": "string",
+          "description": "Het burgerservicenummer, bedoeld in artikel 1.1 van de Wet algemene bepalingen burgerservicenummer.",
+          "maxLength": 9,
+          "minLength": 9
+        },
+        "anpIdentificatie": {
+          "type": "string",
+          "description": "Het door de gemeente uitgegeven unieke nummer voor een ANDER NATUURLIJK PERSOON",
+          "maxLength": 17
+        },
+        "inpA_nummer": {
+          "type": "string",
+          "description": "Het administratienummer van de persoon, bedoeld in de Wet BRP",
+          "pattern": "^[1-9][0-9]{9}$",
+          "maxLength": 10
+        },
+        "geslachtsnaam": {
+          "type": "string",
+          "description": "De stam van de geslachtsnaam.",
+          "maxLength": 200
+        },
+        "voorvoegselGeslachtsnaam": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "voorletters": {
+          "type": "string",
+          "description": "De verzameling letters die gevormd wordt door de eerste letter van alle in volgorde voorkomende voornamen.",
+          "maxLength": 20
+        },
+        "voornamen": {
+          "type": "string",
+          "description": "Voornamen bij de naam die de persoon wenst te voeren.",
+          "maxLength": 200
+        },
+        "geslachtsaanduiding": {
+          "description": "Een aanduiding die aangeeft of de persoon een man of een vrouw is, of dat het geslacht nog onbekend is.\n\nUitleg bij mogelijke waarden:\n\n* `m` - Man\n* `v` - Vrouw\n* `o` - Onbekend",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/GeslachtsaanduidingEnum"
+            },
+            {
+              "$ref": "#/$defs/BlankEnum"
+            }
+          ]
+        },
+        "geboortedatum": {
+          "type": "string",
+          "maxLength": 18
+        },
+        "verblijfsadres": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/VerblijfsAdres"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subVerblijfBuitenland": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/SubVerblijfBuitenland"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "NietNatuurlijkPersoonIdentificatie": {
+      "type": "object",
+      "properties": {
+        "innNnpId": {
+          "type": "string",
+          "description": "Het door een kamer toegekend RSIN voor de INGESCHREVEN NIET-NATUURLIJK PERSOON",
+          "maxLength": 9,
+          "minLength": 9
+        },
+        "annIdentificatie": {
+          "type": "string",
+          "description": "Het door de gemeente uitgegeven unieke nummer voor een ANDER NIET-NATUURLIJK PERSOON",
+          "maxLength": 17
+        },
+        "kvkNummer": {
+          "type": "string",
+          "description": "**EXPERIMENTEEL** Een uniek nummer toegekend door de Kamer van Koophandel",
+          "maxLength": 8
+        },
+        "vestigingsNummer": {
+          "type": "string",
+          "description": "**EXPERIMENTEEL** Een korte unieke aanduiding van de Vestiging.",
+          "maxLength": 24
+        },
+        "statutaireNaam": {
+          "type": "string",
+          "description": "Naam van de niet-natuurlijke persoon zoals deze is vastgelegd in de statuten (rechtspersoon) of in de vennootschapsovereenkomst is overeengekomen (Vennootschap onder firma of Commanditaire vennootschap).",
+          "maxLength": 500
+        },
+        "innRechtsvorm": {
+          "description": "De juridische vorm van de NIET-NATUURLIJK PERSOON.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/InnRechtsvormEnum"
+            },
+            {
+              "$ref": "#/$defs/BlankEnum"
+            }
+          ]
+        },
+        "bezoekadres": {
+          "type": "string",
+          "description": "De gegevens over het adres van de NIET-NATUURLIJK PERSOON",
+          "maxLength": 1000
+        },
+        "verblijfsadres": {
+          "description": "**EXPERIMENTEEL** verblijfsadres",
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/VerblijfsAdres"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subVerblijfBuitenland": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/SubVerblijfBuitenland"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "ObjectOpenbareRuimte": {
+      "type": "object",
+      "properties": {
+        "identificatie": {
+          "type": "string",
+          "description": "De unieke identificatie van het OBJECT",
+          "maxLength": 100
+        },
+        "wplWoonplaatsNaam": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "gorOpenbareRuimteNaam": {
+          "type": "string",
+          "description": "Een door het bevoegde gemeentelijke orgaan aan een OPENBARE RUIMTE toegekende benaming",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "gorOpenbareRuimteNaam",
+        "identificatie",
+        "wplWoonplaatsNaam"
+      ]
+    },
+    "OrganisatorischeEenheidIdentificatie": {
+      "type": "object",
+      "properties": {
+        "identificatie": {
+          "type": "string",
+          "description": "**EXPERIMENTEEL** Een korte identificatie van de organisatorische eenheid. Dit veld wijkt af van de standaard, omdat er 255 karakters zijn toegestaan in plaats van 24",
+          "maxLength": 255
+        },
+        "naam": {
+          "type": "string",
+          "description": "**EXPERIMENTEEL** De feitelijke naam van de organisatorische eenheid. Dit veld wijkt af van de standaard, omdat er 255 karakters zijn toegestaan in plaats van 50",
+          "maxLength": 255
+        },
+        "isGehuisvestIn": {
+          "type": "string",
+          "description": "**EXPERIMENTEEL** Dit veld wijkt af van de standaard, omdat er 255 karakters zijn toegestaan in plaats van 24",
+          "maxLength": 255
+        }
+      }
+    },
+    "ObjectPand": {
+      "type": "object",
+      "properties": {
+        "identificatie": {
+          "type": "string",
+          "description": "De unieke identificatie van het OBJECT",
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "identificatie"
+      ]
+    },
+    "ObjectSpoorbaandeel": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ObjectSpoorbaandeelTypeEnum"
+            }
+          ],
+          "description": "Specificatie van het soort Spoorbaan\n\nUitleg bij mogelijke waarden:\n\n* `breedspoor` - Breedspoor\n* `normaalspoor` - Normaalspoor\n* `smalspoor` - Smalspoor\n* `spoorbaan` - Spoorbaan"
+        },
+        "identificatie": {
+          "type": "string",
+          "description": "De unieke identificatie van het OBJECT",
+          "maxLength": 100
+        },
+        "naam": {
+          "type": "string",
+          "description": "De benaming van het OBJECT",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "identificatie",
+        "type"
+      ]
+    },
+    "ObjectTerreindeel": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "identificatie": {
+          "type": "string",
+          "description": "De unieke identificatie van het OBJECT",
+          "maxLength": 100
+        },
+        "naam": {
+          "type": "string",
+          "description": "De benaming van het OBJECT",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "identificatie",
+        "type"
+      ]
+    },
+    "ObjectTerreinGebouwdObject": {
+      "type": "object",
+      "properties": {
+        "identificatie": {
+          "type": "string",
+          "description": "De unieke identificatie van het OBJECT",
+          "maxLength": 100
+        },
+        "adresAanduidingGrp": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/TerreinGebouwdObjectAdres"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "identificatie"
+      ]
+    },
+    "VestigingIdentificatie": {
+      "type": "object",
+      "properties": {
+        "vestigingsNummer": {
+          "type": "string",
+          "description": "Een korte unieke aanduiding van de Vestiging.",
+          "maxLength": 24
+        },
+        "handelsnaam": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 625
+          },
+          "description": "De naam van de vestiging waaronder gehandeld wordt."
+        },
+        "verblijfsadres": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/VerblijfsAdres"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subVerblijfBuitenland": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/SubVerblijfBuitenland"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kvkNummer": {
+          "type": "string",
+          "description": "Een uniek nummer gekoppeld aan de onderneming.",
+          "maxLength": 8
+        }
+      }
+    },
+    "ObjectWaterdeel": {
+      "type": "object",
+      "properties": {
+        "typeWaterdeel": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/TypeWaterdeelEnum"
+            }
+          ],
+          "description": "Specificatie van het soort water\n\nUitleg bij mogelijke waarden:\n\n* `zee` - Zee\n* `waterloop` - Waterloop\n* `watervlakte` - Watervlakte\n* `greppel_droge_sloot` - Greppel, droge sloot"
+        },
+        "identificatie": {
+          "type": "string",
+          "description": "De unieke identificatie van het OBJECT",
+          "maxLength": 100
+        },
+        "naam": {
+          "type": "string",
+          "description": "De benaming van het OBJECT",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "identificatie",
+        "typeWaterdeel"
+      ]
+    },
+    "ObjectWegdeel": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "identificatie": {
+          "type": "string",
+          "description": "De unieke identificatie van het OBJECT",
+          "maxLength": 100
+        },
+        "naam": {
+          "type": "string",
+          "description": "De benaming van het OBJECT",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "identificatie",
+        "type"
+      ]
+    },
+    "ObjectWijk": {
+      "type": "object",
+      "properties": {
+        "wijkCode": {
+          "type": "string",
+          "description": "De code behorende bij de naam van de wijk.",
+          "maxLength": 2
+        },
+        "wijkNaam": {
+          "type": "string",
+          "description": "De naam van de wijk, zoals die door het CBS wordt gebruikt.",
+          "maxLength": 40
+        },
+        "gemGemeenteCode": {
+          "type": "string",
+          "description": "Een numerieke aanduiding waarmee een Nederlandse gemeente uniek wordt aangeduid",
+          "maxLength": 4
+        }
+      },
+      "required": [
+        "gemGemeenteCode",
+        "wijkCode",
+        "wijkNaam"
+      ]
+    },
+    "ObjectWoonplaats": {
+      "type": "object",
+      "properties": {
+        "identificatie": {
+          "type": "string",
+          "description": "De unieke identificatie van het OBJECT",
+          "maxLength": 100
+        },
+        "woonplaatsNaam": {
+          "type": "string",
+          "description": "De door het bevoegde gemeentelijke orgaan aan een WOONPLAATS toegekende benaming.",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "identificatie",
+        "woonplaatsNaam"
+      ]
+    },
+    "ObjectWozDeelobject": {
+      "type": "object",
+      "properties": {
+        "nummerWozDeelObject": {
+          "type": "string",
+          "description": "Uniek identificatienummer voor het deelobject binnen een WOZ-object.",
+          "maxLength": 6
+        },
+        "isOnderdeelVan": {
+          "$ref": "#/$defs/ObjectWozObject"
+        }
+      },
+      "required": [
+        "nummerWozDeelObject"
+      ]
+    },
+    "ObjectWozObject": {
+      "type": "object",
+      "properties": {
+        "wozObjectNummer": {
+          "type": "string",
+          "description": "De unieke identificatie van het OBJECT",
+          "maxLength": 100
+        },
+        "aanduidingWozObject": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/WozObjectAdres"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "wozObjectNummer"
+      ]
+    },
+    "ObjectWozWaarde": {
+      "type": "object",
+      "properties": {
+        "waardepeildatum": {
+          "type": "string",
+          "description": "De datum waarnaar de waarde van het WOZ-object wordt bepaald.",
+          "maxLength": 9
+        },
+        "isVoor": {
+          "$ref": "#/$defs/ObjectWozObject"
+        }
+      },
+      "required": [
+        "waardepeildatum"
+      ]
+    },
+    "ObjectZakelijkRecht": {
+      "type": "object",
+      "properties": {
+        "identificatie": {
+          "type": "string",
+          "description": "De unieke identificatie van het OBJECT",
+          "maxLength": 100
+        },
+        "avgAard": {
+          "type": "string",
+          "description": "aanduiding voor de aard van het recht",
+          "maxLength": 1000
+        },
+        "heeftBetrekkingOp": {
+          "$ref": "#/$defs/ObjectKadastraleOnroerendeZaak"
+        },
+        "heeftAlsGerechtigde": {
+          "$ref": "#/$defs/ZakelijkRechtHeeftAlsGerechtigde"
+        }
+      },
+      "required": [
+        "avgAard",
+        "identificatie"
+      ]
+    },
+    "ObjectOverige": {
+      "type": "object",
+      "properties": {
+        "overigeData": {}
+      },
+      "required": [
+        "overigeData"
+      ]
+    },
+    "ObjectInrichtingselementTypeEnum": {
+      "enum": [
+        "bak",
+        "bord",
+        "installatie",
+        "kast",
+        "mast",
+        "paal",
+        "sensor",
+        "straatmeubilair",
+        "waterinrichtingselement",
+        "weginrichtingselement"
+      ],
+      "type": "string"
+    },
+    "ObjectKunstwerkdeelTypeEnum": {
+      "enum": [
+        "keermuur",
+        "overkluizing",
+        "duiker",
+        "faunavoorziening",
+        "vispassage",
+        "bodemval",
+        "coupure",
+        "ponton",
+        "voorde",
+        "hoogspanningsmast",
+        "gemaal",
+        "perron",
+        "sluis",
+        "strekdam",
+        "steiger",
+        "stuw"
+      ],
+      "type": "string"
+    },
+    "GeslachtsaanduidingEnum": {
+      "enum": [
+        "m",
+        "v",
+        "o"
+      ],
+      "type": "string"
+    },
+    "BlankEnum": {
+      "enum": [
+        ""
+      ]
+    },
+    "VerblijfsAdres": {
+      "type": "object",
+      "properties": {
+        "aoaIdentificatie": {
+          "type": "string",
+          "description": "De unieke identificatie van het OBJECT",
+          "maxLength": 100
+        },
+        "wplWoonplaatsNaam": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "gorOpenbareRuimteNaam": {
+          "type": "string",
+          "description": "Een door het bevoegde gemeentelijke orgaan aan een OPENBARE RUIMTE toegekende benaming",
+          "maxLength": 80
+        },
+        "aoaPostcode": {
+          "type": "string",
+          "maxLength": 7
+        },
+        "aoaHuisnummer": {
+          "type": "integer",
+          "maximum": 99999,
+          "minimum": 0
+        },
+        "aoaHuisletter": {
+          "type": "string",
+          "maxLength": 1
+        },
+        "aoaHuisnummertoevoeging": {
+          "type": "string",
+          "maxLength": 4
+        },
+        "inpLocatiebeschrijving": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "aoaHuisnummer",
+        "aoaIdentificatie",
+        "gorOpenbareRuimteNaam",
+        "wplWoonplaatsNaam"
+      ]
+    },
+    "SubVerblijfBuitenland": {
+      "type": "object",
+      "properties": {
+        "lndLandcode": {
+          "type": "string",
+          "description": "De code, behorende bij de landnaam, zoals opgenomen in de Land/Gebied-tabel van de BRP.",
+          "maxLength": 4
+        },
+        "lndLandnaam": {
+          "type": "string",
+          "description": "De naam van het land, zoals opgenomen in de Land/Gebied-tabel van de BRP.",
+          "maxLength": 40
+        },
+        "subAdresBuitenland_1": {
+          "type": "string",
+          "maxLength": 35
+        },
+        "subAdresBuitenland_2": {
+          "type": "string",
+          "maxLength": 35
+        },
+        "subAdresBuitenland_3": {
+          "type": "string",
+          "maxLength": 35
+        }
+      },
+      "required": [
+        "lndLandcode",
+        "lndLandnaam"
+      ]
+    },
+    "InnRechtsvormEnum": {
+      "enum": [
+        "besloten_vennootschap",
+        "cooperatie_europees_economische_samenwerking",
+        "europese_cooperatieve_venootschap",
+        "europese_naamloze_vennootschap",
+        "kerkelijke_organisatie",
+        "naamloze_vennootschap",
+        "onderlinge_waarborg_maatschappij",
+        "overig_privaatrechtelijke_rechtspersoon",
+        "stichting",
+        "vereniging",
+        "vereniging_van_eigenaars",
+        "publiekrechtelijke_rechtspersoon",
+        "vennootschap_onder_firma",
+        "maatschap",
+        "rederij",
+        "commanditaire_vennootschap",
+        "kapitaalvennootschap_binnen_eer",
+        "overige_buitenlandse_rechtspersoon_vennootschap",
+        "kapitaalvennootschap_buiten_eer"
+      ],
+      "type": "string"
+    },
+    "ObjectSpoorbaandeelTypeEnum": {
+      "enum": [
+        "breedspoor",
+        "normaalspoor",
+        "smalspoor",
+        "spoorbaan"
+      ],
+      "type": "string"
+    },
+    "TerreinGebouwdObjectAdres": {
+      "type": "object",
+      "properties": {
+        "numIdentificatie": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "oaoIdentificatie": {
+          "type": "string",
+          "description": "De unieke identificatie van het OBJECT",
+          "maxLength": 100
+        },
+        "wplWoonplaatsNaam": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "gorOpenbareRuimteNaam": {
+          "type": "string",
+          "description": "Een door het bevoegde gemeentelijke orgaan aan een OPENBARE RUIMTE toegekende benaming",
+          "maxLength": 80
+        },
+        "aoaPostcode": {
+          "type": "string",
+          "maxLength": 7
+        },
+        "aoaHuisnummer": {
+          "type": "integer",
+          "maximum": 99999,
+          "minimum": 0
+        },
+        "aoaHuisletter": {
+          "type": "string",
+          "maxLength": 1
+        },
+        "aoaHuisnummertoevoeging": {
+          "type": "string",
+          "maxLength": 4
+        },
+        "ogoLocatieAanduiding": {
+          "type": "string",
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "aoaHuisnummer",
+        "gorOpenbareRuimteNaam",
+        "wplWoonplaatsNaam"
+      ]
+    },
+    "TypeWaterdeelEnum": {
+      "enum": [
+        "zee",
+        "waterloop",
+        "watervlakte",
+        "greppel_droge_sloot"
+      ],
+      "type": "string"
+    },
+    "WozObjectAdres": {
+      "type": "object",
+      "properties": {
+        "aoaIdentificatie": {
+          "type": "string",
+          "description": "De unieke identificatie van het OBJECT",
+          "maxLength": 100
+        },
+        "wplWoonplaatsNaam": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "gorOpenbareRuimteNaam": {
+          "type": "string",
+          "description": "Een door het bevoegde gemeentelijke orgaan aan een OPENBARE RUIMTE toegekende benaming",
+          "maxLength": 80
+        },
+        "aoaPostcode": {
+          "type": "string",
+          "maxLength": 7
+        },
+        "aoaHuisnummer": {
+          "type": "integer",
+          "maximum": 99999,
+          "minimum": 0
+        },
+        "aoaHuisletter": {
+          "type": "string",
+          "maxLength": 1
+        },
+        "aoaHuisnummertoevoeging": {
+          "type": "string",
+          "maxLength": 4
+        },
+        "locatieOmschrijving": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "aoaHuisnummer",
+        "gorOpenbareRuimteNaam",
+        "wplWoonplaatsNaam"
+      ]
+    },
+    "ZakelijkRechtHeeftAlsGerechtigde": {
+      "type": "object",
+      "properties": {
+        "natuurlijkPersoon": {
+          "$ref": "#/$defs/NatuurlijkPersoonIdentificatie"
+        },
+        "nietNatuurlijkPersoon": {
+          "$ref": "#/$defs/NietNatuurlijkPersoonIdentificatie"
+        }
+      }
+    }
+  }
+}

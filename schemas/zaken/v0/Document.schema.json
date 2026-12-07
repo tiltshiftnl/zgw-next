@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.tiltshift.nl/zgw-next/schemas/zaken/v0/Document.schema.json",
+  "$comment": "Afgeleid van ZaakInformatieObject in de OpenAPI-specificatie van Open Zaak: https://github.com/open-zaak/open-zaak/blob/ab58088f3bf91d83a0fb953920c499e2744f4d4a/src/openzaak/components/zaken/openapi.yaml (EUPL-1.2)",
+  "title": "Document",
+  "description": "Een document dat bij de zaak hoort.",
+  "type": "object",
+  "properties": {
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "readOnly": true,
+      "minLength": 1,
+      "maxLength": 1000,
+      "description": "URL-referentie naar dit object. Dit is de unieke identificatie en locatie van dit object."
+    },
+    "uuid": {
+      "type": "string",
+      "format": "uuid",
+      "readOnly": true,
+      "description": "Unieke resource identifier (UUID4)"
+    },
+    "informatieobject": {
+      "type": "string",
+      "description": "URL-referentie naar het INFORMATIEOBJECT (in de Documenten API), waar ook de relatieinformatie opgevraagd kan worden.",
+      "format": "uri",
+      "maxLength": 1000
+    },
+    "zaak": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL-referentie naar de ZAAK.",
+      "maxLength": 1000,
+      "minLength": 1
+    },
+    "aardRelatieWeergave": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/AardRelatieWeergaveEnum"
+        }
+      ],
+      "readOnly": true
+    },
+    "titel": {
+      "type": "string",
+      "description": "De naam waaronder het INFORMATIEOBJECT binnen het OBJECT bekend is.",
+      "maxLength": 200
+    },
+    "beschrijving": {
+      "type": "string",
+      "description": "Een op het object gerichte beschrijving van de inhoud vanhet INFORMATIEOBJECT."
+    },
+    "registratiedatum": {
+      "type": "string",
+      "format": "date-time",
+      "readOnly": true,
+      "description": "De datum waarop de behandelende organisatie het INFORMATIEOBJECT heeft geregistreerd bij het OBJECT. Geldige waardes zijn datumtijden gelegen op of voor de huidige datum en tijd."
+    },
+    "vernietigingsdatum": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "De datum waarop het informatieobject uit het zaakdossier verwijderd moet worden."
+    },
+    "status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "description": "De bij de desbetreffende ZAAK behorende STATUS waarvoor het ZAAK-INFORMATIEOBJECT relevant is (geweest) met het oog op het bereiken van die STATUS en/of de communicatie daarover.",
+      "maxLength": 1000,
+      "minLength": 1
+    }
+  },
+  "required": [
+    "aardRelatieWeergave",
+    "informatieobject",
+    "registratiedatum",
+    "url",
+    "uuid",
+    "zaak"
+  ],
+  "$defs": {
+    "AardRelatieWeergaveEnum": {
+      "enum": [
+        "Hoort bij, omgekeerd: kent",
+        "Legt vast, omgekeerd: kan vastgelegd zijn als"
+      ],
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.tiltshift.nl/favicon-32x32.png">
+<link rel="stylesheet" href="https://www.tiltshift.nl/assets/fonts/TILTSHIFT.css">
+<style>
+{%- assign fonts = "Regular:normal:normal,Bold:bold:normal,Italic:normal:italic,BoldItalic:bold:italic" | split: "," -%}
+{%- for font in fonts -%}
+{%- assign f = font | split: ":" %}
+@font-face {
+  font-family: "AtkinsonHyperlegible";
+  src: url("https://www.tiltshift.nl/assets/fonts/AtkinsonHyperlegible/WOFF2/Atkinson-Hyperlegible-{{ f[0] }}-102a.woff2") format("woff2");
+  font-weight: {{ f[1] }};
+  font-style: {{ f[2] }};
+  font-display: swap;
+}
+{%- endfor %}
+</style>

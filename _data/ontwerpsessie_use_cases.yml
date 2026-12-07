@@ -1,0 +1,52 @@
+# Use cases uit de ontwerpsessie, licht geredigeerd. De input staat in ontwerpsessie_input.yml.
+- groep: Inwoners en ondernemers
+  rol: inwoner
+  functie: weten hoever de behandeling van mijn vraag is en welke stappen nog gezet moeten worden
+  waarde: weet waar ik aan toe ben
+- groep: Inwoners en ondernemers
+  rol: inwoner
+  functie: zien of ik een zaak al geopend heb
+  waarde: weet wat ik al gezien heb
+- groep: Inwoners en ondernemers
+  rol: inwoner
+  functie: zaakinformatie zien in een chat-app, zoals WhatsApp
+  waarde: geen aparte app hoef te gebruiken
+- groep: Inwoners en ondernemers
+  rol: ondernemer
+  functie: de status zien van alle zaken bij alle overheden die met één omgevingsloket te maken hebben
+  waarde: niet zelf alle overheden hoef af te lopen
+- groep: Inwoners en ondernemers
+  rol: burger
+  functie: een zaak kunnen intrekken, zoals een bezwaar of aanvraag
+- groep: Inwoners en ondernemers
+  rol: burger
+  functie: zaakstatussen zien zonder lang te wachten
+- groep: Inwoners en ondernemers
+  functie: weten waar ik op wacht en of ik iets kan doen om te versnellen
+- groep: Medewerkers
+  rol: behandelaar
+  functie: snel de volledige zaak zien
+- groep: Medewerkers
+  rol: toezichthouder
+  functie: weten welke zaken gerelateerd zijn aan mijn zaak
+  waarde: een overzicht krijg van wat er speelt
+- groep: Medewerkers
+  rol: medewerker van organisatie X
+  functie: zaakinformatie van organisatie Y zien
+  waarde: de klant aan mijn balie goed kan helpen
+- groep: Medewerkers
+  rol: KCC-medewerker
+  functie: dezelfde informatie zien als de inwoner
+  waarde: de inwoner goed kan helpen aan de balie of de telefoon
+- groep: Systemen en organisaties
+  rol: portaal (of burger)
+  functie: snel een overzicht van zaken
+- groep: Systemen en organisaties
+  rol: ontwikkelaar
+  functie: eenduidig weten welke calls ik moet doen, bijvoorbeeld om een zaak te registreren of af te sluiten
+- groep: Systemen en organisaties
+  rol: ArchiefApp
+  functie: zaken in bulk kunnen vernietigen
+- groep: Systemen en organisaties
+  rol: gemeente
+  functie: geleidelijk overgaan van de ene API-versie naar de andere

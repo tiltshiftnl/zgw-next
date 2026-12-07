@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.tiltshift.nl/zgw-next/schemas/mijnservices/v0/Uitkomst.schema.json",
+  "title": "Uitkomst",
+  "description": "Hoe het voor de aanvrager met de aanvraag staat, los van de zaakstatus.",
+  "type": "string",
+  "oneOf": [
+    {
+      "const": "loopt",
+      "description": "Er is nog niet beslist."
+    },
+    {
+      "const": "toegekend",
+      "description": "De vergunning is verleend, ook als er nog vervolgstappen zijn."
+    },
+    {
+      "const": "afgewezen",
+      "description": "De vergunning is niet verleend."
+    }
+  ],
+  "examples": [
+    "toegekend"
+  ]
+}
